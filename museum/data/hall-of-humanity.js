@@ -220,6 +220,16 @@ window.HallOfHumanityCollection = {
       "kind": "special"
     }
   ],
+  "communitySongs": [
+    {
+      "id": "grandmothers-song-circle",
+      "title": "Grandmother’s Song Circle: A Song with Her Grandchildren",
+      "url": "https://www.youtube.com/watch?v=yrGiPsN2gck",
+      "kind": "community-song",
+      "performer": "Featuring Francis Erenje",
+      "description": "A family song led by an older woman with her grandchildren, featuring Francis singing in the community’s language with a little English. A living moment of intergenerational cultural expression."
+    }
+  ],
   "lessons": [
     {
       "number": 1,
