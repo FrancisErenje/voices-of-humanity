@@ -6,6 +6,16 @@
 
 window.ReflectionGardenCollection = {
   current: {
+    number: "122",
+    date: "SUNDAY, NOVEMBER 29, 2026",
+    heading: "THE MEANING OF HOME",
+    quote: "Home can be a place, a relationship or a sense of belonging built through care.",
+    note: "For some, home is tied to a familiar landscape; for others, it is found in people who offer safety and acceptance. Migration, hardship and change can reshape that meaning. Listening to different experiences reminds us that belonging is deeply human and may take many forms.",
+    image: "",
+    format: "text"
+  },
+  archive: [
+  {
     number: "121",
     date: "SATURDAY, NOVEMBER 28, 2026",
     heading: "THE RESPONSIBILITY OF INFLUENCE",
@@ -14,7 +24,6 @@ window.ReflectionGardenCollection = {
     image: "",
     format: "text"
   },
-  archive: [
   {
     number: "120",
     date: "FRIDAY, NOVEMBER 27, 2026",
