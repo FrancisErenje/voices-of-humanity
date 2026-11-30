@@ -15,13 +15,16 @@ window.LocalMedia247News = {
     {
       "id": "ss-bayelsa-navy-boat-rescue-1130",
       "category": "NIGERIA · SOUTH-SOUTH · BAYELSA · MARITIME SAFETY",
-      "location": "Ginagbene Creek, Bayelsa State, Nigeria",
+      "location": "Southern Ijaw LGA, Bayelsa State, Nigeria",
       "headline": "Bayelsa boat tragedy prompts renewed calls for safer water transport",
       "summary": "The House of Representatives has called for reforms in Nigeria’s water transportation system following a fatal boat accident in Bayelsa State on 20 November. A lawmaker representing the area said at least 29 people had died as of 22 November, while others were rescued or remained unaccounted for at the time of the report. Lawmakers cited overcrowded and poorly maintained boats and inadequate safety equipment, and called for modern vessels, compulsory life jackets and stronger enforcement. The casualty figures are attributed to the parliamentary account reported by Premium Times.",
       "source": "Premium Times · Sharon Eboesomi, 30 November 2026",
       "url": "https://www.premiumtimesng.com/news/top-news/928976-nass-roundup-tinubus-revised-budget-delta-violence-bayelsa-boat-tragedy-other-stories-from-house-of-reps.html",
       "visual": "🚤",
-      "featured": true
+      "featured": true,
+      "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-niger-delta-waterways.svg",
+      "imageAlt": "Illustrative Niger Delta waterway scene highlighting passenger boat safety",
+      "imageCredit": "LocalMedia247 editorial illustration"
     },
     {
       "id": "ss-crossriver-judicial-officials-1130",
@@ -32,7 +35,10 @@ window.LocalMedia247News = {
       "source": "Daily Trust · Eyo Charles, 30 November 2026 (republished by News Stand NG)",
       "url": "https://newsstand.ng/news/c-river-suspends-5-officials-over-alleged-corruption-ioc1fy",
       "visual": "⚖️",
-      "featured": true
+      "featured": true,
+      "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-national-security.svg",
+      "imageAlt": "Illustrative justice and public accountability graphic",
+      "imageCredit": "LocalMedia247 editorial illustration"
     },
     {
       "id": "ng-gdp-q3-2026-1130",
@@ -43,7 +49,10 @@ window.LocalMedia247News = {
       "source": "Vanguard · 30 November 2026, citing the National Bureau of Statistics",
       "url": "https://www.vanguardngr.com/2026/11/nigerias-gdp-growth-rises-to-4-99-in-q3-2026-nbs/",
       "visual": "📊",
-      "featured": true
+      "featured": true,
+      "imageUrl": "https://punchng.com/wp-content/uploads/2026/08/Nigeria-GDP_1786059400.webp",
+      "imageAlt": "Illustrative market scene used by PUNCH to accompany its Q3 2026 GDP report",
+      "imageCredit": "Development Diaries via PUNCH"
     },
     {
       "id": "ng-counterterrorism-programme-1130",
@@ -54,7 +63,10 @@ window.LocalMedia247News = {
       "source": "Reuters · Camillus Eboh, 30 November 2026",
       "url": "https://www.reuters.com/world/africa/nigeria-launches-counterterrorism-programme-targeting-extremist-ideology-2026-11-30/",
       "visual": "🛡️",
-      "featured": true
+      "featured": true,
+      "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-national-security.svg",
+      "imageAlt": "Illustrative shield and cooperation network",
+      "imageCredit": "LocalMedia247 editorial illustration"
     },
     {
       "id": "ng-inec-fake-mock-results-1130",
@@ -65,7 +77,10 @@ window.LocalMedia247News = {
       "source": "Naija News · 30 November 2026, reporting INEC’s clarification",
       "url": "https://www.naijanews.com/2026/11/30/nigerian-newspaper-headlines-30th-november-2026/",
       "visual": "🗳️",
-      "featured": true
+      "featured": true,
+      "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-national-security.svg",
+      "imageAlt": "Illustrative public institutions and election integrity graphic",
+      "imageCredit": "LocalMedia247 editorial illustration"
     },
     {
       "id": "ng-fg-aircraft-ship-lease-tax-1130",
@@ -76,7 +91,10 @@ window.LocalMedia247News = {
       "source": "Vanguard · 30 November 2026",
       "url": "https://www.vanguardngr.com/2026/11/fg-crashes-aircraft-ship-lease-tax-to-2/",
       "visual": "✈️",
-      "featured": false
+      "featured": false,
+      "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-economy-illustration.svg",
+      "imageAlt": "Illustrative economy and industry graphic",
+      "imageCredit": "LocalMedia247 editorial illustration"
     },
     {
       "id": "world-spain-election-sanchez-1130",
@@ -87,7 +105,10 @@ window.LocalMedia247News = {
       "source": "Reuters · 30 November 2026",
       "url": "https://www.reuters.com/world/europe/spains-sanchez-quits-socialist-partys-leader-after-electoral-defeat-el-pais-2026-11-30/",
       "visual": "🇪🇸",
-      "featured": true
+      "featured": true,
+      "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-world-brief.svg",
+      "imageAlt": "Illustrative globe for international news",
+      "imageCredit": "LocalMedia247 editorial illustration"
     },
     {
       "id": "world-duterte-icc-trial-1130",
@@ -98,7 +119,10 @@ window.LocalMedia247News = {
       "source": "International Criminal Court · Press release, 30 November 2026; Reuters coverage",
       "url": "https://www.icc-cpi.int/news/duterte-trial-opens-international-criminal-court",
       "visual": "⚖️",
-      "featured": true
+      "featured": true,
+      "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-world-brief.svg",
+      "imageAlt": "Illustrative globe for international justice news",
+      "imageCredit": "LocalMedia247 editorial illustration"
     },
     {
       "id": "world-alaska-earthquake-tsunami-1130",
@@ -109,7 +133,10 @@ window.LocalMedia247News = {
       "source": "BBC News · 30 November 2026",
       "url": "https://www.bbc.com/news",
       "visual": "🌊",
-      "featured": true
+      "featured": true,
+      "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-world-brief.svg",
+      "imageAlt": "Illustrative globe for international news",
+      "imageCredit": "LocalMedia247 editorial illustration"
     }
   ]
 };
