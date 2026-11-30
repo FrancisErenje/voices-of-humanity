@@ -6,6 +6,16 @@
 
 window.ReflectionGardenCollection = {
   current: {
+    number: "123",
+    date: "MONDAY, NOVEMBER 30, 2026",
+    heading: "WHEN TRADITION MEETS NEW IDEAS",
+    quote: "A living tradition can remain meaningful while finding thoughtful ways to meet a changing world.",
+    note: "Communities are not required to choose between preserving heritage and engaging with new ideas. They can examine what a practice means, protect its essential knowledge and consider how it may adapt responsibly. Continuity is strongest when people understand what they are carrying forward and why.",
+    image: "",
+    format: "text"
+  },
+  archive: [
+  {
     number: "122",
     date: "SUNDAY, NOVEMBER 29, 2026",
     heading: "THE MEANING OF HOME",
@@ -14,7 +24,6 @@ window.ReflectionGardenCollection = {
     image: "",
     format: "text"
   },
-  archive: [
   {
     number: "121",
     date: "SATURDAY, NOVEMBER 28, 2026",
