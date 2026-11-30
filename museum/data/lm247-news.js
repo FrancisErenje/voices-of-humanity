@@ -74,7 +74,7 @@ window.LocalMedia247News = {
       "headline": "Federal Government reduces tax on aircraft and ship leases to 2%",
       "summary": "Vanguard reported on a Federal Government adjustment reducing the tax rate applicable to aircraft and ship leases to 2 per cent. The change is relevant to aviation and maritime operators, sectors that depend on access to leased equipment and financing. The practical effect will depend on the detailed implementation and how the revised rate is applied to existing and new lease arrangements.",
       "source": "Vanguard · 30 November 2026",
-      "url": "https://www.vanguardngr.com/2026/11/",
+      "url": "https://www.vanguardngr.com/2026/11/fg-crashes-aircraft-ship-lease-tax-to-2/",
       "visual": "✈️",
       "featured": false
     },
@@ -82,10 +82,10 @@ window.LocalMedia247News = {
       "id": "world-spain-election-sanchez-1130",
       "category": "WORLD · EUROPE · SPAIN · ELECTIONS",
       "location": "Spain",
-      "headline": "Spain’s governing Socialists suffer election defeat as Sánchez concedes",
-      "summary": "Spain’s Prime Minister Pedro Sánchez conceded defeat after an election result that strengthened the right-wing opposition. The outcome marks a major political setback for the governing Socialists and is expected to shape Spain’s domestic political direction and its role in European debates. The precise implications will depend on coalition negotiations and the formation of the next government.",
+      "headline": "Spain’s Sánchez steps down as Socialist Party leader after election defeat",
+      "summary": "Spain’s caretaker Prime Minister Pedro Sánchez announced he was stepping down as secretary-general of the Socialist Party and resigning as a lawmaker after the party lost the parliamentary election. The conservative People’s Party won the most seats but fell short of a majority and is expected to negotiate with far-right Vox. Sánchez is to remain caretaker prime minister while the next government is formed. The result could bring Vox into national government for the first time since the Franco dictatorship, depending on coalition negotiations.",
       "source": "Reuters · 30 November 2026",
-      "url": "https://www.reuters.com/",
+      "url": "https://www.reuters.com/world/europe/spains-sanchez-quits-socialist-partys-leader-after-electoral-defeat-el-pais-2026-11-30/",
       "visual": "🇪🇸",
       "featured": true
     },
