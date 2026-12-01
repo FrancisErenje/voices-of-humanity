@@ -6,6 +6,16 @@
 
 window.ReflectionGardenCollection = {
   current: {
+    number: "125",
+    date: "WEDNESDAY, DECEMBER 2, 2026",
+    heading: "THE VALUE OF LOCAL KNOWLEDGE",
+    quote: "People who live with a place often hold insights that distant observers may miss.",
+    note: "Local knowledge can include seasonal patterns, routes, farming practices, community histories and changes in the natural environment. It should not be accepted uncritically, but neither should it be dismissed. Combining lived experience with careful research can lead to a fuller understanding of local realities.",
+    image: "",
+    format: "text"
+  },
+  archive: [
+  {
     number: "123",
     date: "MONDAY, NOVEMBER 30, 2026",
     heading: "WHEN TRADITION MEETS NEW IDEAS",
@@ -14,7 +24,6 @@ window.ReflectionGardenCollection = {
     image: "",
     format: "text"
   },
-  archive: [
   {
     number: "122",
     date: "SUNDAY, NOVEMBER 29, 2026",
