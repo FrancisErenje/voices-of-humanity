@@ -62,7 +62,7 @@ function locationFor(title, description, region) {
   const s = (title + " " + description);
   const states = ["Abia","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno","Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu","Gombe","Imo","Jigawa","Kaduna","Kano","Katsina","Kebbi","Kogi","Kwara","Lagos","Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau","Rivers","Sokoto","Taraba","Yobe","Zamfara"];
   for (const state of states) {
-    const re = new RegExp("\\b" + state.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&") + "\\s+(?:State|state)\\b", "i");
+    const re = new RegExp("\\b" + state + "\\s+State\\b", "i");
     if (re.test(s)) return state + " State, Nigeria";
   }
   if (/\\b(london|united kingdom|uk parliament|britain|british)\\b/i.test(s)) return "United Kingdom";
