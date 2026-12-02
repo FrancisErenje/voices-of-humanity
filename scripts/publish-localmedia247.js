@@ -65,11 +65,11 @@ function locationFor(title, description, region) {
     const re = new RegExp("\\b" + state + "\\s+State\\b", "i");
     if (re.test(s)) return state + " State, Nigeria";
   }
-  if (/\b(london|united kingdom|uk parliament|britain|british)\\b/i.test(s)) return "United Kingdom";
-  if (/\b(united states|u\\.s\\.|washington dc|new york)\\b/i.test(s)) return "United States";
-  if (/\b(ghana|accra)\\b/i.test(s)) return "Ghana";
-  if (/\b(kenya|nairobi)\\b/i.test(s)) return "Kenya";
-  if (/\b(south africa|johannesburg|pretoria)\\b/i.test(s)) return "South Africa";
+  if (/\b(london|united kingdom|uk parliament|britain|british)\b/i.test(s)) return "United Kingdom";
+  if (/\b(united states|u\\.s\\.|washington dc|new york)\b/i.test(s)) return "United States";
+  if (/\b(ghana|accra)\b/i.test(s)) return "Ghana";
+  if (/\b(kenya|nairobi)\b/i.test(s)) return "Kenya";
+  if (/\b(south africa|johannesburg|pretoria)\b/i.test(s)) return "South Africa";
   return region === "World" ? "International" : "Nigeria";
 }
 function slug(s) { return s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 58); }
