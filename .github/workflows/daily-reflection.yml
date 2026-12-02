@@ -17,7 +17,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: voices-of-humanity-daily-reflection
+  group: voices-of-humanity-pages-publish
   cancel-in-progress: false
 
 jobs:
