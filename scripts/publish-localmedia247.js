@@ -1,0 +1,126 @@
+#!/usr/bin/env node
+/**
+ * LocalMedia247 RSS publisher.
+ * Publisher-supplied headlines/descriptions only; no invented reporting.
+ * Only the previous 24 hours qualify. If fewer than eight distinct items are
+ * available, the existing edition is preserved and the workflow fails.
+ */
+const fs = require("fs");
+const path = require("path");
+const OUTPUT = path.join(process.cwd(), "museum", "data", "lm247-news.js");
+const WINDOW_MS = 24 * 60 * 60 * 1000;
+const MIN_STORIES = 8;
+const MAX_STORIES = 10;
+const FEEDS = [
+  { name: "Vanguard", url: "https://www.vanguardngr.com/feed/", region: "Nigeria" },
+  { name: "PUNCH", url: "https://punchng.com/feed/", region: "Nigeria" },
+  { name: "The Nation", url: "https://thenationonlineng.net/feed/", region: "Nigeria" },
+  { name: "Channels Television", url: "https://www.channelstv.com/feed/", region: "Nigeria" },
+  { name: "BBC News", url: "https://feeds.bbci.co.uk/news/world/rss.xml", region: "World" },
+  { name: "CNN", url: "https://rss.cnn.com/rss/edition.rss", region: "World" }
+];
+
+function lagosParts(date) {
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
+  const p = Object.fromEntries(parts.filter(x => x.type !== "literal").map(x => [x.type, x.value]));
+  return { iso: p.year + "-" + p.month + "-" + p.day, label: new Intl.DateTimeFormat("en-US", { timeZone: "Africa/Lagos", weekday: "long", month: "long", day: "numeric", year: "numeric" }).format(date).toUpperCase() };
+}
+function decodeEntities(s) {
+  return String(s || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
+}
+function tag(block, name) {
+  const re = new RegExp("<(?:[\\w.-]+:)?" + name + "\\b[^>]*>([\\s\\S]*?)<\\/(?:[\\w.-]+:)?" + name + "\\s*>", "i");
+  const m = block.match(re); return m ? decodeEntities(m[1]).trim() : "";
+}
+function attribute(block, tagName, attr) {
+  const re = new RegExp("<(?:[\\w.-]+:)?" + tagName + "\\b[^>]*\\b" + attr + "=[\\"']([^\\"']+)[\\"'][^>]*>", "i");
+  const m = block.match(re); return m ? decodeEntities(m[1]).trim() : "";
+}
+function cleanText(html) {
+  return decodeEntities(html).replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 900);
+}
+function categoryFor(title, description, region) {
+  const s = (title + " " + description).toLowerCase();
+  const rules = [
+    ["NIGERIA · SECURITY", /security|attack|police|army|military|kidnap|terror|bandit/],
+    ["NIGERIA · POLITICS & GOVERNANCE", /president|governor|minister|senate|house of representatives|election|government|politic|assembly/],
+    ["NIGERIA · ECONOMY & BUSINESS", /econom|business|market|naira|bank|tax|trade|inflation|budget|oil price/],
+    ["NIGERIA · EDUCATION", /school|university|education|student|teacher|exam|admission/],
+    ["NIGERIA · HEALTH", /health|hospital|disease|doctor|vaccine|medical|outbreak/],
+    ["NIGERIA · ENVIRONMENT & CLIMATE", /flood|climate|environment|rainfall|erosion|pollution/],
+    ["NIGERIA · INFRASTRUCTURE & TRANSPORT", /road|rail|airport|aviation|transport|electricity|power supply/],
+    ["NIGERIA · SOCIETY", /community|worker|labour|women|children|youth|culture|humanitarian/]
+  ];
+  for (const [label, re] of rules) if (re.test(s)) return label;
+  return region === "World" ? "WORLD · INTERNATIONAL NEWS" : "NIGERIA · GENERAL NEWS";
+}
+function locationFor(title, description, region) {
+  const s = (title + " " + description).toLowerCase();
+  const states = ["Abia","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno","Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu","Gombe","Imo","Jigawa","Kaduna","Kano","Katsina","Kebbi","Kogi","Kwara","Lagos","Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau","Rivers","Sokoto","Taraba","Yobe","Zamfara"];
+  for (const state of states) if (s.includes(state.toLowerCase())) return state + " State, Nigeria";
+  return region === "World" ? "International" : "Nigeria";
+}
+function slug(s) { return s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 58); }
+async function fetchFeed(feed) {
+  const response = await fetch(feed.url, { headers: { "user-agent": "LocalMedia247-NewsBot/1.0 (+https://voicesofhumanity.world/museum/)", "accept": "application/rss+xml, application/xml, text/xml" }, signal: AbortSignal.timeout(20000) });
+  if (!response.ok) throw new Error(feed.name + " RSS returned HTTP " + response.status);
+  const xml = await response.text();
+  let blocks = [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)].map(m => m[1]);
+  if (!blocks.length) blocks = [...xml.matchAll(/<entry\b[^>]*>([\s\S]*?)<\/entry>/gi)].map(m => m[1]);
+  return blocks.map(block => {
+    const title = cleanText(tag(block, "title"));
+    const link = tag(block, "link") || attribute(block, "link", "href");
+    const description = cleanText(tag(block, "description") || tag(block, "encoded") || tag(block, "summary") || tag(block, "content"));
+    const date = new Date(tag(block, "pubDate") || tag(block, "published") || tag(block, "updated") || tag(block, "date"));
+    const imageUrl = attribute(block, "thumbnail", "url") || attribute(block, "content", "url") || attribute(block, "enclosure", "url");
+    return { title, url: link, description, date, imageUrl, source: feed.name, region: feed.region };
+  }).filter(x => x.title && /^https?:\/\//i.test(x.url) && !Number.isNaN(x.date.getTime()));
+}
+function fallbackImage(item) {
+  const s = (item.title + " " + item.description).toLowerCase();
+  if (/econom|business|market|naira|bank|tax|trade|budget/.test(s)) return "https://voicesofhumanity.world/museum/images/news/lm247-economy-illustration.svg";
+  if (/court|justice|law|judge/.test(s)) return "https://voicesofhumanity.world/museum/images/news/lm247-national-security.svg";
+  if (item.region === "World") return "https://voicesofhumanity.world/museum/images/news/lm247-world-brief.svg";
+  return "https://voicesofhumanity.world/museum/images/news/lm247-national-security.svg";
+}
+async function main() {
+  const now = new Date(); const today = lagosParts(now);
+  const settled = await Promise.allSettled(FEEDS.map(fetchFeed));
+  const failed = settled.filter(x => x.status === "rejected").map(x => x.reason.message);
+  const entries = settled.filter(x => x.status === "fulfilled").flatMap(x => x.value);
+  const seen = new Set();
+  const eligible = entries.filter(item => {
+    const age = now.getTime() - item.date.getTime();
+    if (age < 0 || age > WINDOW_MS) return false;
+    const key = item.url.replace(/\/$/, "").toLowerCase();
+    const titleKey = item.title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    if (seen.has(key) || seen.has(titleKey)) return false;
+    seen.add(key); seen.add(titleKey); return true;
+  }).sort((a, b) => b.date - a.date).slice(0, MAX_STORIES);
+  if (eligible.length < MIN_STORIES) throw new Error("Only " + eligible.length + " distinct stories from the previous 24 hours were available; at least " + MIN_STORIES + " are required. Existing edition preserved. Feed errors: " + (failed.join("; ") || "none"));
+  const stories = eligible.map((item, i) => {
+    const summary = item.description || (item.title + ". Read the original report for details.");
+    const sourceDate = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Lagos", day: "numeric", month: "long", year: "numeric" }).format(item.date);
+    return {
+      id: "lm247-" + slug(item.title) + "-" + today.iso.replace(/-/g, ""),
+      category: categoryFor(item.title, summary, item.region),
+      location: locationFor(item.title, summary, item.region),
+      headline: item.title, summary, source: item.source + " · " + sourceDate, url: item.url,
+      visual: "📰", featured: i < 4,
+      imageUrl: item.imageUrl || fallbackImage(item),
+      imageAlt: item.imageUrl ? "Image supplied by " + item.source : "LocalMedia247 editorial illustration",
+      imageCredit: item.imageUrl ? item.source + " RSS image; publisher terms should be checked before reuse" : "LocalMedia247 editorial illustration"
+    };
+  });
+  const payload = {
+    date: today.iso,
+    updatedLabel: today.label + " · " + stories.length + " STORIES · AUTOMATED RSS EDITION",
+    updateMode: "AUTOMATIC", cadenceLabel: "MORNING · AFTERNOON · EVENING", stories
+  };
+  const output = "/*\n  LocalMedia247 — Living News Wall\n  Automatically assembled: " + today.label + "\n  Publisher-supplied RSS headlines and descriptions; not an independent fact-check.\n  Previous-24-hour filter and duplicate-link removal applied.\n*/\nwindow.LocalMedia247News = " + JSON.stringify(payload, null, 2) + ";\n";
+  fs.writeFileSync(OUTPUT, output, "utf8");
+  console.log("Published " + stories.length + " LocalMedia247 stories for " + today.iso + ".");
+  console.log("Successful feeds: " + settled.filter(x => x.status === "fulfilled").length + "/" + FEEDS.length + ".");
+  if (failed.length) console.log("Feed warnings: " + failed.join(" | "));
+}
+main().catch(error => { console.error(error.stack || error); process.exit(1); });
