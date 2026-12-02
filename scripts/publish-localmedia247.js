@@ -40,24 +40,36 @@ function cleanText(html) {
   return decodeEntities(html).replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 900);
 }
 function categoryFor(title, description, region) {
+  const t = title.toLowerCase();
   const s = (title + " " + description).toLowerCase();
-  const rules = [
-    ["NIGERIA · SECURITY", /security|attack|police|army|military|kidnap|terror|bandit/],
-    ["NIGERIA · POLITICS & GOVERNANCE", /president|governor|minister|senate|house of representatives|election|government|politic|assembly/],
-    ["NIGERIA · ECONOMY & BUSINESS", /econom|business|market|naira|bank|tax|trade|inflation|budget|oil price/],
-    ["NIGERIA · EDUCATION", /school|university|education|student|teacher|exam|admission/],
+  const titleRules = [
+    ["NIGERIA · SPORTS", /football|soccer|caf |fifa|premier league|champions league|player of the year|match|tournament|athlete|sport/],
+    ["NIGERIA · POLITICS & GOVERNANCE", /president|governor|minister|senate|house of representatives|election|government|politic|assembly|apc |pdp |labour party/],
+    ["NIGERIA · ECONOMY & BUSINESS", /econom|business|market|naira|bank|tax|trade|inflation|budget|oil price|investment/],
+    ["NIGERIA · EDUCATION", /school|university|education|student|teacher|exam|admission|utme|jamb/],
     ["NIGERIA · HEALTH", /health|hospital|disease|doctor|vaccine|medical|outbreak/],
+    ["NIGERIA · SECURITY", /security|attack|police|army|military|kidnap|terror|bandit/],
     ["NIGERIA · ENVIRONMENT & CLIMATE", /flood|climate|environment|rainfall|erosion|pollution/],
     ["NIGERIA · INFRASTRUCTURE & TRANSPORT", /road|rail|airport|aviation|transport|electricity|power supply/],
-    ["NIGERIA · SOCIETY", /community|worker|labour|women|children|youth|culture|humanitarian/]
+    ["NIGERIA · SOCIETY & PEOPLE", /community|worker|labour|women|children|youth|culture|humanitarian|mourns|tribute/]
   ];
-  for (const [label, re] of rules) if (re.test(s)) return label;
-  return region === "World" ? "WORLD · INTERNATIONAL NEWS" : "NIGERIA · GENERAL NEWS";
+  for (const [label, re] of titleRules) if (re.test(t)) return label;
+  if (region === "World") return "WORLD · INTERNATIONAL NEWS";
+  for (const [label, re] of titleRules) if (re.test(s)) return label;
+  return "NIGERIA · GENERAL NEWS";
 }
 function locationFor(title, description, region) {
-  const s = (title + " " + description).toLowerCase();
+  const s = (title + " " + description);
   const states = ["Abia","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno","Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu","Gombe","Imo","Jigawa","Kaduna","Kano","Katsina","Kebbi","Kogi","Kwara","Lagos","Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau","Rivers","Sokoto","Taraba","Yobe","Zamfara"];
-  for (const state of states) if (s.includes(state.toLowerCase())) return state + " State, Nigeria";
+  for (const state of states) {
+    const re = new RegExp("\\b" + state.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&") + "\\s+(?:State|state)\\b", "i");
+    if (re.test(s)) return state + " State, Nigeria";
+  }
+  if (/\\b(london|united kingdom|uk parliament|britain|british)\\b/i.test(s)) return "United Kingdom";
+  if (/\\b(united states|u\\.s\\.|washington dc|new york)\\b/i.test(s)) return "United States";
+  if (/\\b(ghana|accra)\\b/i.test(s)) return "Ghana";
+  if (/\\b(kenya|nairobi)\\b/i.test(s)) return "Kenya";
+  if (/\\b(south africa|johannesburg|pretoria)\\b/i.test(s)) return "South Africa";
   return region === "World" ? "International" : "Nigeria";
 }
 function slug(s) { return s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 58); }
@@ -72,7 +84,8 @@ async function fetchFeed(feed) {
     const link = tag(block, "link") || attribute(block, "link", "href");
     const description = cleanText(tag(block, "description") || tag(block, "encoded") || tag(block, "summary") || tag(block, "content"));
     const date = new Date(tag(block, "pubDate") || tag(block, "published") || tag(block, "updated") || tag(block, "date"));
-    const imageUrl = attribute(block, "thumbnail", "url") || attribute(block, "content", "url") || attribute(block, "enclosure", "url");
+    let imageUrl = attribute(block, "thumbnail", "url") || attribute(block, "content", "url") || attribute(block, "enclosure", "url");
+    if (/logo|avatar|icon|placeholder|sprite/i.test(imageUrl)) imageUrl = "";
     return { title, url: link, description, date, imageUrl, source: feed.name, region: feed.region };
   }).filter(x => x.title && /^https?:\/\//i.test(x.url) && !Number.isNaN(x.date.getTime()));
 }
