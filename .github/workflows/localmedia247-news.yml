@@ -1,0 +1,60 @@
+name: LocalMedia247 — Automatic News Updates
+
+on:
+  schedule:
+    # Nigeria time (Africa/Lagos, UTC+1): 07:00, 13:00 and 19:00 daily.
+    - cron: "0 6 * * *"
+    - cron: "0 12 * * *"
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: localmedia247-news-publish
+  cancel-in-progress: false
+
+jobs:
+  publish-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out the museum
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Collect and publish recent news
+        run: node scripts/publish-localmedia247.js
+
+      - name: Commit LocalMedia247 edition
+        run: |
+          git config user.name "LocalMedia247 Automation"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add museum/data/lm247-news.js
+          if git diff --cached --quiet; then
+            echo "No LocalMedia247 change was needed."
+          else
+            git commit -m "Publish automatic LocalMedia247 news edition"
+            git push
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload museum site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: "."
+
+      - name: Deploy museum
+        id: deployment
+        uses: actions/deploy-pages@v4
