@@ -33,7 +33,7 @@ function tag(block, name) {
   const m = block.match(re); return m ? decodeEntities(m[1]).trim() : "";
 }
 function attribute(block, tagName, attr) {
-  const re = new RegExp("<(?:[\\w.-]+:)?" + tagName + "\\b[^>]*\\b" + attr + "=[\\"']([^\\"']+)[\\"'][^>]*>", "i");
+  const re = new RegExp("<(?:[\\w.-]+:)?" + tagName + "\\b[^>]*\\b" + attr + "=[\\x22\\x27]([^\\x22\\x27]+)[\\x22\\x27][^>]*>", "i");
   const m = block.match(re); return m ? decodeEntities(m[1]).trim() : "";
 }
 function cleanText(html) {
