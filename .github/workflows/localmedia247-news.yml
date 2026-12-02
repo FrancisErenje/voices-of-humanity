@@ -20,7 +20,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: localmedia247-news-publish
+  group: voices-of-humanity-pages-publish
   cancel-in-progress: false
 
 jobs:
