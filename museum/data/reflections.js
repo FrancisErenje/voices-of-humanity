@@ -6,6 +6,16 @@
 
 window.ReflectionGardenCollection = {
   current: {
+    number: "126",
+    date: "THURSDAY, DECEMBER 3, 2026",
+    heading: "A FUTURE BUILT TOGETHER",
+    quote: "Lasting progress depends on people finding ways to contribute beyond their individual interests.",
+    note: "No community can thrive through isolated effort alone. Shared goals require cooperation, fair participation and the patience to work through differences. When people contribute their abilities and take responsibility for common resources, they help build a future that more people can share.",
+    image: "",
+    format: "text"
+  },
+  archive: [
+  {
     number: "125",
     date: "WEDNESDAY, DECEMBER 2, 2026",
     heading: "THE VALUE OF LOCAL KNOWLEDGE",
@@ -14,7 +24,6 @@ window.ReflectionGardenCollection = {
     image: "",
     format: "text"
   },
-  archive: [
   {
     number: "123",
     date: "MONDAY, NOVEMBER 30, 2026",
