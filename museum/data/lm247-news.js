@@ -124,17 +124,17 @@ window.LocalMedia247News = {
       "imageCredit": "LocalMedia247 editorial illustration"
     },
     {
-      "id": "lm247-nigeria-research-innovations-unilag-20261203",
-      "category": "NIGERIA · SCIENCE & EDUCATION",
+      "id": "lm247-antibiotic-stewardship-20261203",
+      "category": "NIGERIA · HEALTH & SCIENCE",
       "location": "Lagos, Nigeria",
-      "headline": "UNILAG showcases 20 innovations from Nigerian university researchers",
-      "summary": "A University of Lagos forum showcased 20 research innovations spanning healthcare, agriculture, renewable energy and digital technology. The initiative aims to connect researchers with industry partners and investors to help bring promising ideas to market.",
-      "source": "PREMIUM TIMES · 2 December 2026",
-      "url": "https://www.premiumtimesng.com/news/headlines/929710-unilag-showcases-20-innovations-developed-by-nigerian-universities.html",
-      "visual": "🔬",
+      "headline": "Health experts urge tighter antibiotic regulation and warn against self-medication",
+      "summary": "Healthcare professionals at a Lagos symposium called for stronger regulation of antibiotic sales and responsible medication use. They warned that indiscriminate antibiotic use can disrupt beneficial gut microorganisms and contribute to antimicrobial resistance.",
+      "source": "PUNCH · 3 December 2026",
+      "url": "https://punchng.com/experts-warn-against-antibiotic-abuse-urge-govt-regulation/",
+      "visual": "🧬",
       "featured": false,
       "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-economy-illustration.svg",
-      "imageAlt": "LocalMedia247 editorial illustration on science and innovation",
+      "imageAlt": "LocalMedia247 editorial illustration on health and science",
       "imageCredit": "LocalMedia247 editorial illustration"
     }
   ]
