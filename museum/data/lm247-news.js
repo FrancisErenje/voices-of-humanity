@@ -8,7 +8,7 @@
 window.LocalMedia247News = {
   "date": "2026-12-04",
   "updatedLabel": "FRIDAY, DECEMBER 4, 2026 · 9 STORIES · VERIFIED SOURCE LINKS",
-  "updateMode": "MANUAL_EDITORIAL",
+  "updateMode": "AUTOMATIC",
   "cadenceLabel": "LATEST EDITION · DECEMBER 4, 2026",
   "stories": [
     {
