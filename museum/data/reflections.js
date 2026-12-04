@@ -6,6 +6,16 @@
 
 window.ReflectionGardenCollection = {
   current: {
+    number: "127",
+    date: "FRIDAY, DECEMBER 4, 2026",
+    heading: "THE VALUE OF ACCURATE NAMES",
+    quote: "Using a person's or community's name correctly is a small but meaningful act of respect.",
+    note: "Names are connected to identity, family, language and history. Misnaming a person or place can erase distinctions that matter to those who belong there. Taking time to ask, listen and verify pronunciation shows that accuracy is not merely technical; it is part of treating people with dignity.",
+    image: "",
+    format: "text"
+  },
+  archive: [
+  {
     number: "126",
     date: "THURSDAY, DECEMBER 3, 2026",
     heading: "A FUTURE BUILT TOGETHER",
@@ -14,7 +24,6 @@ window.ReflectionGardenCollection = {
     image: "",
     format: "text"
   },
-  archive: [
   {
     number: "125",
     date: "WEDNESDAY, DECEMBER 2, 2026",
