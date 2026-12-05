@@ -6,6 +6,16 @@
 
 window.ReflectionGardenCollection = {
   current: {
+    number: "128",
+    date: "SATURDAY, DECEMBER 5, 2026",
+    heading: "KEEPING CURIOSITY ALIVE",
+    quote: "Curiosity keeps learning open long after formal lessons have ended.",
+    note: "The world continues to change, and there is always something more to understand. Reading, observing, asking questions and learning from people with different experiences help us remain open to discovery. Curiosity is not limited to childhood or school; it is a habit that can enrich an entire life.",
+    image: "",
+    format: "text"
+  },
+  archive: [
+  {
     number: "127",
     date: "FRIDAY, DECEMBER 4, 2026",
     heading: "THE VALUE OF ACCURATE NAMES",
@@ -14,7 +24,6 @@ window.ReflectionGardenCollection = {
     image: "",
     format: "text"
   },
-  archive: [
   {
     number: "126",
     date: "THURSDAY, DECEMBER 3, 2026",
