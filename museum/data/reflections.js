@@ -6,6 +6,16 @@
 
 window.ReflectionGardenCollection = {
   current: {
+    number: "129",
+    date: "SUNDAY, DECEMBER 6, 2026",
+    heading: "WHAT WE CHOOSE TO PROTECT",
+    quote: "The things a society protects reveal what it believes deserves to endure.",
+    note: "A community's priorities can be seen in the care it gives to people, public institutions, cultural knowledge, natural places and shared resources. Protection requires more than admiration; it calls for practical choices, fair investment and consistent responsibility. What we choose to safeguard today helps shape what remains possible tomorrow.",
+    image: "",
+    format: "text"
+  },
+  archive: [
+  {
     number: "128",
     date: "SATURDAY, DECEMBER 5, 2026",
     heading: "KEEPING CURIOSITY ALIVE",
@@ -14,7 +24,6 @@ window.ReflectionGardenCollection = {
     image: "",
     format: "text"
   },
-  archive: [
   {
     number: "127",
     date: "FRIDAY, DECEMBER 4, 2026",
