@@ -6,15 +6,24 @@
 
 window.ReflectionGardenCollection = {
   current: {
-    number: "129",
-    date: "SUNDAY, DECEMBER 6, 2026",
-    heading: "WHAT WE CHOOSE TO PROTECT",
-    quote: "The things a society protects reveal what it believes deserves to endure.",
-    note: "A community's priorities can be seen in the care it gives to people, public institutions, cultural knowledge, natural places and shared resources. Protection requires more than admiration; it calls for practical choices, fair investment and consistent responsibility. What we choose to safeguard today helps shape what remains possible tomorrow.",
-    image: "",
-    format: "text"
+    "number": "130",
+    "date": "MONDAY, DECEMBER 7, 2026",
+    "heading": "THE COURAGE TO BEGIN AGAIN",
+    "quote": "A setback can interrupt a journey without deciding where it must end.",
+    "note": "There are moments when plans slow down, opportunities disappear or progress seems to pause. Beginning again does not mean pretending that disappointment never happened. It means taking what experience has taught us and choosing a wiser next step. A fresh start can be quiet: one honest conversation, one repaired mistake, one small task completed. We do not have to recover everything at once. We only need the courage to begin where we are.",
+    "format": "text",
+    "image": ""
   },
   archive: [
+{
+    "number": "129",
+    "date": "SUNDAY, DECEMBER 6, 2026",
+    "heading": "WHAT WE CHOOSE TO PROTECT",
+    "quote": "The things a society protects reveal what it believes deserves to endure.",
+    "note": "A community's priorities can be seen in the care it gives to people, public institutions, cultural knowledge, natural places and shared resources. Protection requires more than admiration; it calls for practical choices, fair investment and consistent responsibility. What we choose to safeguard today helps shape what remains possible tomorrow.",
+    "image": "",
+    "format": "text"
+  },
   {
     number: "128",
     date: "SATURDAY, DECEMBER 5, 2026",
