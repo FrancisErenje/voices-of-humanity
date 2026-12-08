@@ -6,15 +6,24 @@
 
 window.ReflectionGardenCollection = {
   current: {
-    "number": "130",
-    "date": "MONDAY, DECEMBER 7, 2026",
-    "heading": "THE COURAGE TO BEGIN AGAIN",
-    "quote": "A setback can interrupt a journey without deciding where it must end.",
-    "note": "There are moments when plans slow down, opportunities disappear or progress seems to pause. Beginning again does not mean pretending that disappointment never happened. It means taking what experience has taught us and choosing a wiser next step. A fresh start can be quiet: one honest conversation, one repaired mistake, one small task completed. We do not have to recover everything at once. We only need the courage to begin where we are.",
-    "format": "text",
-    "image": ""
+    number: "131",
+    date: "TUESDAY, DECEMBER 8, 2026",
+    heading: "THE VALUE OF SHARED TIME",
+    quote: "Time becomes meaningful when we give some of it to people and purposes that matter.",
+    note: "Time is one of the few things we cannot store for later. A conversation with an elder, a game with a child, a visit to a friend or an hour spent teaching a skill may appear ordinary, yet these moments become part of the memories people carry. Giving someone our attention is a way of showing that they matter. We may not remember every task we complete, but we often remember who made time for us.",
+    image: "",
+    format: "text"
   },
   archive: [
+  {
+    number: "130",
+    date: "MONDAY, DECEMBER 7, 2026",
+    heading: "THE COURAGE TO BEGIN AGAIN",
+    quote: "A setback can interrupt a journey without deciding where it must end.",
+    note: "There are moments when plans slow down, opportunities disappear or progress seems to pause. Beginning again does not mean pretending that disappointment never happened. It means taking what experience has taught us and choosing a wiser next step. A fresh start can be quiet: one honest conversation, one repaired mistake, one small task completed. We do not have to recover everything at once. We only need the courage to begin where we are.",
+    image: "",
+    format: "text"
+  },
 {
     "number": "129",
     "date": "SUNDAY, DECEMBER 6, 2026",
