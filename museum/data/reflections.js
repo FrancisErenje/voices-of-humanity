@@ -6,6 +6,16 @@
 
 window.ReflectionGardenCollection = {
   current: {
+    number: "132",
+    date: "WEDNESDAY, DECEMBER 9, 2026",
+    heading: "WHEN HELP IS GIVEN",
+    quote: "A helping hand can restore more than strength; it can restore a person's sense of possibility.",
+    note: "People face difficulties that are not always visible to others. A practical offer, a useful introduction, patient guidance or simple companionship can make a difficult day more manageable. Help should be offered with respect, not as a reason to control or embarrass someone. Strong communities are not those without hardship, but those in which people can seek and give support without losing their dignity.",
+    image: "",
+    format: "text"
+  },
+  archive: [
+  {
     number: "131",
     date: "TUESDAY, DECEMBER 8, 2026",
     heading: "THE VALUE OF SHARED TIME",
@@ -14,7 +24,6 @@ window.ReflectionGardenCollection = {
     image: "",
     format: "text"
   },
-  archive: [
   {
     number: "130",
     date: "MONDAY, DECEMBER 7, 2026",
