@@ -6,6 +6,16 @@
 
 window.ReflectionGardenCollection = {
   current: {
+    number: "133",
+    date: "THURSDAY, DECEMBER 10, 2026",
+    heading: "THE LESSONS OF THE NATURAL WORLD",
+    quote: "Nature reminds us that life depends on relationships we do not always see.",
+    note: "Soil, water, plants, animals and people are connected in ways that are easy to overlook. A damaged stream can affect farms and households; the loss of trees can change the conditions around a community. Paying attention to the natural world helps us understand that care for the environment is also care for human life. Responsible choices begin when we recognize these connections and act before damage becomes harder to repair.",
+    image: "",
+    format: "text"
+  },
+  archive: [
+  {
     number: "132",
     date: "WEDNESDAY, DECEMBER 9, 2026",
     heading: "WHEN HELP IS GIVEN",
@@ -14,7 +24,6 @@ window.ReflectionGardenCollection = {
     image: "",
     format: "text"
   },
-  archive: [
   {
     number: "131",
     date: "TUESDAY, DECEMBER 8, 2026",
