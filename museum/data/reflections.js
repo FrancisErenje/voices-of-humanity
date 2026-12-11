@@ -6,6 +6,16 @@
 
 window.ReflectionGardenCollection = {
   current: {
+    number: "135",
+    date: "SATURDAY, DECEMBER 12, 2026",
+    heading: "A PLACE FOR EVERY GENERATION",
+    quote: "A community is stronger when its young and old can learn from one another.",
+    note: "Young people may bring new questions, energy and ways of using technology. Older people may carry memories, practical skills and experience shaped by years of change. Neither generation has all the answers. When people meet with patience, the young can learn context while the old can encounter fresh possibilities. A shared future is built when generations are treated not as rivals, but as partners.",
+    image: "",
+    format: "text"
+  },
+  archive: [
+  {
     number: "134",
     date: "FRIDAY, DECEMBER 11, 2026",
     heading: "THE STRENGTH OF HONEST WORK",
@@ -14,7 +24,6 @@ window.ReflectionGardenCollection = {
     image: "",
     format: "text"
   },
-  archive: [
   {
     number: "133",
     date: "THURSDAY, DECEMBER 10, 2026",
