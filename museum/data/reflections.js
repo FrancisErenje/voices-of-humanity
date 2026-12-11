@@ -6,6 +6,16 @@
 
 window.ReflectionGardenCollection = {
   current: {
+    number: "134",
+    date: "FRIDAY, DECEMBER 11, 2026",
+    heading: "THE STRENGTH OF HONEST WORK",
+    quote: "Work done with care has value even when recognition is slow to arrive.",
+    note: "Not every contribution receives applause, a promotion or public attention. Yet the person who repairs a roof, prepares a meal, teaches a lesson, keeps records or serves a neighbour helps make daily life possible. Recognition matters, but it should not be the only measure of worth. Let us notice the effort behind ordinary services and treat the people who provide them with fairness and respect.",
+    image: "",
+    format: "text"
+  },
+  archive: [
+  {
     number: "133",
     date: "THURSDAY, DECEMBER 10, 2026",
     heading: "THE LESSONS OF THE NATURAL WORLD",
@@ -14,7 +24,6 @@ window.ReflectionGardenCollection = {
     image: "",
     format: "text"
   },
-  archive: [
   {
     number: "132",
     date: "WEDNESDAY, DECEMBER 9, 2026",
