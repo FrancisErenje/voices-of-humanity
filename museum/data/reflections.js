@@ -6,6 +6,16 @@
 
 window.ReflectionGardenCollection = {
   current: {
+    number: "136",
+    date: "SUNDAY, DECEMBER 13, 2026",
+    heading: "THE IMPORTANCE OF KEEPING RECORDS",
+    quote: "A reliable record helps memory become something others can examine and learn from.",
+    note: "Memories are valuable, but they can differ, fade or become difficult to verify with time. Keeping dates, names, photographs, notes and sources gives future readers a clearer path to understanding. Good records do not remove every uncertainty; they make it easier to see what is known and what still needs investigation. Whether in a family, school, community or institution, careful documentation is an act of responsibility.",
+    image: "",
+    format: "text"
+  },
+  archive: [
+  {
     number: "135",
     date: "SATURDAY, DECEMBER 12, 2026",
     heading: "A PLACE FOR EVERY GENERATION",
@@ -14,7 +24,6 @@ window.ReflectionGardenCollection = {
     image: "",
     format: "text"
   },
-  archive: [
   {
     number: "134",
     date: "FRIDAY, DECEMBER 11, 2026",
