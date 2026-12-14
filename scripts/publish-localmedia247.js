@@ -42,6 +42,9 @@ function cleanText(html) {
 function categoryFor(title, description, region) {
   const t = title.toLowerCase();
   const s = (title + " " + description).toLowerCase();
+  // The international RSS feed must never be labelled as Nigerian news
+  // merely because its headline contains a topic such as football or politics.
+  if (region === "World") return "WORLD · INTERNATIONAL NEWS";
   const titleRules = [
     ["NIGERIA · SPORTS", /football|soccer|caf |fifa|premier league|champions league|player of the year|match|tournament|athlete|sport/],
     ["NIGERIA · POLITICS & GOVERNANCE", /president|governor|minister|senate|house of representatives|election|government|politic|assembly|apc |pdp |labour party/],
@@ -91,10 +94,17 @@ async function fetchFeed(feed) {
 }
 function fallbackImage(item) {
   const s = (item.title + " " + item.description).toLowerCase();
-  if (/econom|business|market|naira|bank|tax|trade|budget/.test(s)) return "https://voicesofhumanity.world/museum/images/news/lm247-economy-illustration.svg";
-  if (/court|justice|law|judge/.test(s)) return "https://voicesofhumanity.world/museum/images/news/lm247-national-security.svg";
-  if (item.region === "World") return "https://voicesofhumanity.world/museum/images/news/lm247-world-brief.svg";
-  return "https://voicesofhumanity.world/museum/images/news/lm247-national-security.svg";
+  const base = "https://voicesofhumanity.world/museum/images/news/";
+  if (item.region === "World") return base + "lm247-world-brief.svg";
+  if (/court|justice|law|judge/.test(s)) return base + "lm247-courts-justice.svg";
+  if (/health|hospital|disease|doctor|vaccine|medical|outbreak/.test(s)) return base + "lm247-public-health.svg";
+  if (/school|university|education|student|teacher|exam|admission|utme|jamb/.test(s)) return base + "lm247-education.svg";
+  if (/electricity|power supply|energy|grid|solar/.test(s)) return base + "lm247-energy.svg";
+  if (/road|rail|airport|aviation|transport|traffic|crash/.test(s)) return base + "lm247-road-safety.svg";
+  if (/water|river|flood|climate|environment|erosion|pollution/.test(s)) return base + "lm247-niger-delta-waterways.svg";
+  if (/econom|business|market|naira|bank|tax|trade|budget|investment/.test(s)) return base + "lm247-economy-illustration.svg";
+  // Use a neutral briefing image instead of reusing a security graphic for unrelated stories.
+  return base + "lm247-daily-briefing.jpg";
 }
 async function main() {
   const now = new Date(); const today = lagosParts(now);
