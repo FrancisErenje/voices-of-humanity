@@ -6,6 +6,16 @@
 
 window.ReflectionGardenCollection = {
   current: {
+    number: "137",
+    date: "MONDAY, DECEMBER 14, 2026",
+    heading: "KINDNESS WITHOUT AN AUDIENCE",
+    quote: "Kindness is meaningful even when no one is watching or keeping score.",
+    note: "A considerate word, a patient explanation or a small act of assistance may never become public knowledge. Its value does not depend on being photographed or praised. Quiet kindness can reduce loneliness, ease tension and remind someone that they are not invisible. When we act with care without expecting a reward, we help create the kind of trust that allows communities to flourish.",
+    image: "",
+    format: "text"
+  },
+  archive: [
+  {
     number: "136",
     date: "SUNDAY, DECEMBER 13, 2026",
     heading: "THE IMPORTANCE OF KEEPING RECORDS",
@@ -14,7 +24,6 @@ window.ReflectionGardenCollection = {
     image: "",
     format: "text"
   },
-  archive: [
   {
     number: "135",
     date: "SATURDAY, DECEMBER 12, 2026",
