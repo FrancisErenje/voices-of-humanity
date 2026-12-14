@@ -4,11 +4,13 @@ on:
   push:
     branches:
       - main
-  # Daily reset: publish at 06:07 Nigeria time (05:07 UTC).
+  # Publish at 1:00 a.m. Nigeria time.
   schedule:
-    - cron: "7 5 * * *"
-    # Safety retry: 07:17 Nigeria time if the first scheduled run is delayed or fails.
-    - cron: "17 6 * * *"
+    - cron: "0 1 * * *"
+      timezone: "Africa/Lagos"
+    # Safety retry at 1:15 a.m. Nigeria time.
+    - cron: "15 1 * * *"
+      timezone: "Africa/Lagos"
   workflow_dispatch:
 
 permissions:
