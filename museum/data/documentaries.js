@@ -4,6 +4,8 @@
     DATA ENGINE v2.0
 
     Episodes:
+    Episode 30 → Annang (Anaang)
+    Episode 29 → Ijaw
     Episode 01 → Voices of Humanity: A Journey
                  through the World's Languages
 
