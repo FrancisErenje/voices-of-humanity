@@ -6,6 +6,16 @@
 
 window.ReflectionGardenCollection = {
   current: {
+    number: "138",
+    date: "TUESDAY, DECEMBER 15, 2026",
+    heading: "THE COURAGE TO ADMIT WHAT WE DO NOT KNOW",
+    quote: "Saying 'I do not know' can be the beginning of honest learning.",
+    note: "Pretending to have every answer may protect our pride for a moment, but it can prevent us from discovering the truth. Admitting uncertainty gives us room to ask, research and listen to people with relevant experience. It also helps others distinguish evidence from assumption. Confidence is valuable, but humility keeps confidence connected to reality. Honest learning begins when we are willing to acknowledge the limits of what we know.",
+    image: "",
+    format: "text"
+  },
+  archive: [
+  {
     number: "137",
     date: "MONDAY, DECEMBER 14, 2026",
     heading: "KINDNESS WITHOUT AN AUDIENCE",
@@ -14,7 +24,6 @@ window.ReflectionGardenCollection = {
     image: "",
     format: "text"
   },
-  archive: [
   {
     number: "136",
     date: "SUNDAY, DECEMBER 13, 2026",
