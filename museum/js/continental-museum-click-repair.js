@@ -153,27 +153,31 @@
     if ((event.type !== "click" && event.type !== "pointerup" && event.type !== "pointerdown") || ignored(event)) return;
 
     var target = event.target;
-    var id = null;
-    if (target && target.closest) {
-      if (target.closest("#africaMuseum, #africaComplex .full-building-hit-surface")) {
-        id = "africaMuseum";
-      } else if (target.closest("#americasMuseum, #americasComplex .full-building-hit-surface")) {
-        id = "americasMuseum";
-      }
+
+    /* Africa is handled by the earlier museum/index.html recovery layer.
+       Keep this repair layer focused on the Americas Museum so two global
+       capture handlers cannot compete for the same African building gesture. */
+    if ((target && target.closest && target.closest("#africaMuseum, #africaComplex .full-building-hit-surface")) ||
+        (typeof event.clientX === "number" && typeof event.clientY === "number" &&
+         pointInside(document.getElementById("africaMuseum"), event.clientX, event.clientY))) {
+      return;
     }
 
-    /* If a scene/camera layer became the event target, recover by the actual
-       on-screen building rectangle rather than adding more building handlers. */
-    if (!id && typeof event.clientX === "number" && typeof event.clientY === "number") {
-      if (pointInside(document.getElementById("africaMuseum"), event.clientX, event.clientY)) {
-        id = "africaMuseum";
-      } else if (pointInside(document.getElementById("americasMuseum"), event.clientX, event.clientY)) {
-        id = "americasMuseum";
-      }
+    var id = null;
+    if (target && target.closest &&
+        target.closest("#americasMuseum, #americasComplex .full-building-hit-surface")) {
+      id = "americasMuseum";
+    }
+
+    /* If a scene/camera layer became the event target, recover the Americas
+       Museum by its actual on-screen building rectangle. */
+    if (!id && typeof event.clientX === "number" && typeof event.clientY === "number" &&
+        pointInside(document.getElementById("americasMuseum"), event.clientX, event.clientY)) {
+      id = "americasMuseum";
     }
     if (!id) return;
-    /* Press-to-open is intentionally limited to Africa; Americas keeps its existing timing. */
-    if (event.type === "pointerdown" && id !== "africaMuseum") return;
+    /* Americas opens on the completed gesture. */
+    if (event.type === "pointerdown") return;
 
     event.preventDefault();
     event.stopPropagation();
