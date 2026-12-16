@@ -6,6 +6,16 @@
 
 window.ReflectionGardenCollection = {
   current: {
+    number: "140",
+    date: "THURSDAY, DECEMBER 17, 2026",
+    heading: "WHAT A COMMUNITY REMEMBERS",
+    quote: "The memories a community preserves help shape the identity it passes to the next generation.",
+    note: "A community's history is found in more than official documents. It may live in family accounts, place names, songs, photographs, buildings, ceremonies and everyday expressions. Preserving these sources helps future generations ask better questions about where they come from. It is important to record different experiences carefully, including those that do not fit a single easy story. A fuller memory makes room for a fuller understanding.",
+    image: "",
+    format: "text"
+  },
+  archive: [
+  {
     number: "139",
     date: "WEDNESDAY, DECEMBER 16, 2026",
     heading: "THE MEANING OF FAIRNESS",
@@ -14,7 +24,6 @@ window.ReflectionGardenCollection = {
     image: "",
     format: "text"
   },
-  archive: [
   {
     number: "138",
     date: "TUESDAY, DECEMBER 15, 2026",
