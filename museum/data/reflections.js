@@ -6,6 +6,16 @@
 
 window.ReflectionGardenCollection = {
   current: {
+    number: "139",
+    date: "WEDNESDAY, DECEMBER 16, 2026",
+    heading: "THE MEANING OF FAIRNESS",
+    quote: "Fairness asks us to consider not only what is equal, but what people need to participate with dignity.",
+    note: "People do not all begin from the same circumstances. Fairness therefore requires attention to barriers, responsibilities and the effects of decisions. It means applying standards consistently while listening when a rule creates an unreasonable burden. In families, workplaces and public institutions, fair treatment builds trust because people can see that their dignity is taken seriously.",
+    image: "",
+    format: "text"
+  },
+  archive: [
+  {
     number: "138",
     date: "TUESDAY, DECEMBER 15, 2026",
     heading: "THE COURAGE TO ADMIT WHAT WE DO NOT KNOW",
@@ -14,7 +24,6 @@ window.ReflectionGardenCollection = {
     image: "",
     format: "text"
   },
-  archive: [
   {
     number: "137",
     date: "MONDAY, DECEMBER 14, 2026",
