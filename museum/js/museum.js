@@ -423,32 +423,10 @@ if (window.VoicesVisitorEngine && typeof window.VoicesVisitorEngine.startVisitor
         const building = document.getElementById("africaMuseum");
         if(!building) return;
 
-        /* Resolve the visitor overlay at click time. This avoids retaining
-           a stale null reference if the experience panel is initialized later. */
-        bindWholeBuilding("africaMuseum", function(){
-            const overlay = document.querySelector(
-                ".african-languages-experience-overlay"
-            );
-            if(!overlay) return;
-
-            /* The early index.html recovery layer can create a minimal
-               fallback overlay before this module runs. Such an overlay
-               does not have the museum.js _open method, so always provide
-               the same visible/open state instead of silently doing nothing. */
-            if(typeof overlay._open === "function"){
-                overlay._open();
-            }else{
-                overlay.hidden = false;
-                overlay.removeAttribute("aria-hidden");
-                overlay.style.display = "flex";
-                overlay.style.visibility = "visible";
-                overlay.style.opacity = "1";
-                overlay.style.pointerEvents = "auto";
-                overlay.style.zIndex = "2147483647";
-                overlay.classList.add("open");
-                document.body.classList.add("african-languages-overlay-open");
-            }
-        });
+        /* Africa's opening gesture is owned by the early recovery layer
+           in museum/index.html. Do not create a second building click owner
+           here; this module remains responsible for creating the exhibit
+           content and for the Americas Museum interaction. */
 
     }
 
