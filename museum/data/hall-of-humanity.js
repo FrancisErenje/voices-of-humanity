@@ -1,7 +1,7 @@
 /* Voices of Humanity — Hall of Humanity video exhibits. */
 window.HallOfHumanityCollection = {
   "headline": "Voices of Humanity — The Living Archive",
-  "intro": "Our published documentaries and Igede language lessons, gathered in one place. Select any thumbnail to watch inside the Hall.",
+  "intro": "Our published documentaries, community perspectives, songs and Igede language lessons, gathered in one place. Select any thumbnail to watch inside the Hall.",
   "documentaries": [
     {
       "id": "ep-01-voices-of-humanity",
@@ -228,6 +228,16 @@ window.HallOfHumanityCollection = {
       "kind": "community-song",
       "performer": "Featuring Francis Erenje",
       "description": "A family song led by an older woman with her grandchildren, featuring Francis singing in the community’s language with a little English. A living moment of intergenerational cultural expression."
+    }
+  ],
+  "communityPerspectives": [
+    {
+      "id": "matthew-onah-gabu-kingship-crisis",
+      "title": "Matthew Onah’s Perspective on the Gabu Kingship Crisis",
+      "url": "https://www.youtube.com/watch?v=8z3cZy0yU9Q",
+      "kind": "community-perspective",
+      "location": "Gabu, Yala Local Government Area, Cross River State, Nigeria",
+      "description": "A recorded community perspective presenting Matthew Onah’s position on happenings in Gabu in relation to the kingship crisis. This exhibit preserves the speaker’s account as a perspective; it should not be read as an independent finding or as a substitute for other accounts and verification."
     }
   ],
   "lessons": [
