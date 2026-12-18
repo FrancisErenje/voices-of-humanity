@@ -6,6 +6,16 @@
 
 window.ReflectionGardenCollection = {
   current: {
+    number: "141",
+    date: "FRIDAY, DECEMBER 18, 2026",
+    heading: "THE VALUE OF A SECOND LOOK",
+    quote: "Looking again can reveal details that a hurried first impression misses.",
+    note: "A familiar place, a report, a conversation or a piece of evidence may contain details we did not notice at first. Taking a second look is not wasted effort; it is a way to test our assumptions and improve our judgment. Before sharing a claim or making a decision, pause to examine what may have been overlooked. Careful attention often separates a confident guess from a responsible conclusion.",
+    image: "",
+    format: "text"
+  },
+  archive: [
+  {
     number: "140",
     date: "THURSDAY, DECEMBER 17, 2026",
     heading: "WHAT A COMMUNITY REMEMBERS",
@@ -14,7 +24,6 @@ window.ReflectionGardenCollection = {
     image: "",
     format: "text"
   },
-  archive: [
   {
     number: "139",
     date: "WEDNESDAY, DECEMBER 16, 2026",
