@@ -10,34 +10,48 @@
   position:absolute !important;
   left:360px !important;
   top:1180px !important;
-}
-
-
-/* Oceania reliable click target: mirror the transparent hit-surface
-   protection used by the African building, without changing its content
-   or the existing exhibition handlers. */
-#oceaniaComplex{
-  z-index:2147483000 !important;
+  z-index:2147483640 !important;
   pointer-events:none !important;
 }
+
+/* Oceania uses the same explicit button hit-target pattern as Africa.
+   Decorative building parts cannot intercept the button; the click bubbles
+   to the existing museum opener. */
 #oceaniaComplex #oceaniaMuseum{
   position:absolute !important;
+  z-index:2147483641 !important;
+  width:330px !important;
+  height:230px !important;
   pointer-events:auto !important;
   cursor:pointer !important;
-  isolation:isolate;
+  box-sizing:border-box !important;
 }
-#oceaniaComplex #oceaniaMuseum::after{
-  content:"";
-  position:absolute;
-  left:-8px;
-  right:-8px;
-  top:-70px;
-  bottom:-14px;
-  display:block;
-  z-index:2147483000;
+#oceaniaComplex #oceaniaMuseum > *{
+  pointer-events:none !important;
+}
+#oceaniaComplex #oceaniaMuseum > .full-building-hit-surface{
+  position:absolute !important;
+  left:-6px !important;
+  top:-68px !important;
+  width:332px !important;
+  height:304px !important;
+  display:block !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:14px !important;
+  background:rgba(0,0,0,.001) !important;
+  box-shadow:none !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  appearance:none !important;
+  -webkit-appearance:none !important;
   pointer-events:auto !important;
-  cursor:pointer;
-  background:transparent;
-  touch-action:manipulation;
-  -webkit-tap-highlight-color:transparent;
+  cursor:pointer !important;
+  touch-action:manipulation !important;
+  z-index:2147483647 !important;
+}
+body:has(.voh-continental-direct[data-building="oceaniaMuseum"].open) #oceaniaComplex #oceaniaMuseum > .full-building-hit-surface,
+body:has(.continental-language-experience-overlay[data-building="oceaniaMuseum"].open) #oceaniaComplex #oceaniaMuseum > .full-building-hit-surface{
+  pointer-events:none !important;
 }
