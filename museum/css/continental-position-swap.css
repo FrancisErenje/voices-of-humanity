@@ -11,3 +11,33 @@
   left:360px !important;
   top:1180px !important;
 }
+
+
+/* Oceania reliable click target: mirror the transparent hit-surface
+   protection used by the African building, without changing its content
+   or the existing exhibition handlers. */
+#oceaniaComplex{
+  z-index:2147483000 !important;
+  pointer-events:none !important;
+}
+#oceaniaComplex #oceaniaMuseum{
+  position:absolute !important;
+  pointer-events:auto !important;
+  cursor:pointer !important;
+  isolation:isolate;
+}
+#oceaniaComplex #oceaniaMuseum::after{
+  content:"";
+  position:absolute;
+  left:-8px;
+  right:-8px;
+  top:-70px;
+  bottom:-14px;
+  display:block;
+  z-index:2147483000;
+  pointer-events:auto !important;
+  cursor:pointer;
+  background:transparent;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
