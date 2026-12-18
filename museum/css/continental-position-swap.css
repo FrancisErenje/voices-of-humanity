@@ -1,0 +1,13 @@
+/* VOH — African/Oceania museum position exchange
+   Move each complete museum complex, including its forecourt and signage,
+   while preserving the original building IDs and click handlers. */
+#africaComplex{
+  position:absolute !important;
+  left:2150px !important;
+  top:1450px !important;
+}
+#oceaniaComplex{
+  position:absolute !important;
+  left:360px !important;
+  top:1180px !important;
+}
