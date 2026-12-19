@@ -6,6 +6,16 @@
 
 window.ReflectionGardenCollection = {
   current: {
+    number: "142",
+    date: "SATURDAY, DECEMBER 19, 2026",
+    heading: "THE WORK OF REPAIR",
+    quote: "Repair is a form of hope because it says that what is damaged may still deserve care.",
+    note: "Relationships, public spaces, tools and institutions can become damaged through neglect, conflict or the passage of time. Repair rarely happens through words alone. It requires honesty about what went wrong, patience with the process and practical steps to restore what can be restored. Not everything can return to how it was, but thoughtful repair can create something more dependable than silence or abandonment.",
+    image: "",
+    format: "text"
+  },
+  archive: [
+  {
     number: "141",
     date: "FRIDAY, DECEMBER 18, 2026",
     heading: "THE VALUE OF A SECOND LOOK",
@@ -14,7 +24,6 @@ window.ReflectionGardenCollection = {
     image: "",
     format: "text"
   },
-  archive: [
   {
     number: "140",
     date: "THURSDAY, DECEMBER 17, 2026",
