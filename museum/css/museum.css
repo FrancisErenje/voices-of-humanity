@@ -8614,3 +8614,45 @@ body:has(.african-languages-experience-overlay.open) .african-languages-experien
 #africaComplex #africaMuseum{
     z-index:80 !important;
 }
+
+
+/* FEATURED VIDEOS INSIDE THE AFRICAN LANGUAGES MUSEUM */
+.african-feature-with-video{
+    align-items:center;
+}
+.feature-video-action{
+    flex:0 0 auto;
+    border:1px solid rgba(226,184,91,.48);
+    border-radius:999px;
+    padding:10px 14px;
+    background:rgba(226,184,91,.14);
+    color:#f0cf83;
+    font:inherit;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:.04em;
+    white-space:nowrap;
+    cursor:pointer;
+    transition:background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.feature-video-action:hover,
+.feature-video-action:focus-visible{
+    background:#e2b85b;
+    border-color:#e2b85b;
+    color:#2b2115;
+    transform:translateY(-1px);
+    outline:none;
+}
+@media(max-width:700px){
+    .african-feature-with-video{
+        flex-wrap:wrap;
+    }
+    .african-feature-with-video .feature-video-action{
+        margin-left:50px;
+    }
+}
+@media(max-width:420px){
+    .african-feature-with-video .feature-video-action{
+        margin-left:0;
+    }
+}
