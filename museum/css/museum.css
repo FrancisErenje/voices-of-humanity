@@ -8752,3 +8752,27 @@ body:has(.african-languages-experience-overlay.open) .african-languages-experien
 @media(max-width:420px){
     .african-centre-entry .feature-action{margin-left:0}
 }
+
+
+/* FIX: show only the active centre's close control and keep the video
+   viewer above the African Languages Museum overlay. */
+.african-languages-experience-overlay.has-active-centre
+.african-languages-close-hit-zone{
+    display:none !important;
+}
+#museum-video-viewer{
+    z-index:2147483647 !important;
+    pointer-events:auto !important;
+}
+#museum-video-viewer .mvv-backdrop,
+#museum-video-viewer .mvv-panel,
+#museum-video-viewer .mvv-close,
+#museum-video-viewer .mvv-video{
+    pointer-events:auto !important;
+}
+.african-centre-watch{
+    position:relative;
+    z-index:2;
+    pointer-events:auto !important;
+    cursor:pointer !important;
+}
