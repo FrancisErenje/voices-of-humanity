@@ -260,19 +260,33 @@ if (window.VoicesVisitorEngine && typeof window.VoicesVisitorEngine.startVisitor
                     </div>
                 </div>`;
             overlay.appendChild(centrePanel);
-            centrePanel.querySelector(".african-centre-close").addEventListener("click",() => centrePanel.remove());
-            centrePanel.querySelectorAll(".african-centre-watch").forEach(watch => {
-                watch.addEventListener("click",() => {
-                    const item = videos.find(video => video.id === watch.getAttribute("data-centre-video"));
-                    if(item && window.MuseumVideoEngine && typeof window.MuseumVideoEngine.openVideo === "function"){
-                        window.MuseumVideoEngine.openVideo(item);
-                    }else if(item && item.videoUrl){
-                        window.open(item.videoUrl,"_blank","noopener,noreferrer");
-                    }
-                });
+            overlay.classList.add("has-active-centre");
+
+            function returnToAfricanMuseum(){
+                centrePanel.remove();
+                overlay.classList.remove("has-active-centre");
+            }
+
+            centrePanel.querySelector(".african-centre-close").addEventListener("click",returnToAfricanMuseum);
+
+            /* Delegate video selection from the centre so future entries
+               added to the grid automatically receive the same behaviour. */
+            centrePanel.addEventListener("click",event => {
+                const watch = event.target.closest(".african-centre-watch");
+                if(!watch || !centrePanel.contains(watch)) return;
+                event.preventDefault();
+                event.stopPropagation();
+                const item = videos.find(video => video.id === watch.getAttribute("data-centre-video"));
+                if(!item) return;
+                if(window.MuseumVideoEngine && typeof window.MuseumVideoEngine.openVideo === "function"){
+                    window.MuseumVideoEngine.openVideo(item);
+                }else{
+                    window.open(item.videoUrl,"_blank","noopener,noreferrer");
+                }
             });
+
             centrePanel.addEventListener("keydown",event => {
-                if(event.key === "Escape") centrePanel.remove();
+                if(event.key === "Escape") returnToAfricanMuseum();
             });
             centrePanel.querySelector(".african-centre-close").focus();
         }
