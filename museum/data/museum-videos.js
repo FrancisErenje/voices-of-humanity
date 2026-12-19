@@ -56,6 +56,7 @@ window.MuseumVideoCollection = [
   {
     id: "africa-grandmother-children",
     building: "africaMuseum",
+    africanCentre: "african-voices",
     region: "Africa",
     language: "Igede",
     title: "Grandmother and Children Singing Together",
@@ -67,6 +68,7 @@ window.MuseumVideoCollection = [
   {
     id: "africa-gabu-kingship-crisis",
     building: "africaMuseum",
+    africanCentre: "language-culture-memory",
     region: "Africa",
     language: "Gabu community",
     title: "Matthew Onah on the Gabu Kingship Crisis",
