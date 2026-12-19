@@ -182,27 +182,25 @@ if (window.VoicesVisitorEngine && typeof window.VoicesVisitorEngine.startVisitor
                         <span class="feature-action">ENTER CENTRE →</span>
                     </a>
 
-                    <div class="african-language-feature african-feature-with-video">
+                    <button class="african-language-feature african-centre-entry" type="button" data-african-centre="african-voices">
                         <span class="feature-number">02</span>
                         <span class="feature-content">
                             <span class="feature-kicker">LANGUAGES OF AFRICA</span>
                             <strong>Explore African Language Voices</strong>
                             <span>Discover the museum's growing collection of African languages, documentaries and cultural records.</span>
-                            <small>Featured video: Grandmother and Children Singing Together</small>
                         </span>
-                        <button class="feature-video-action" type="button" data-voh-video-id="africa-grandmother-children">WATCH VIDEO →</button>
-                    </div>
+                        <span class="feature-action">ENTER CENTRE →</span>
+                    </button>
 
-                    <div class="african-language-feature african-feature-with-video">
+                    <button class="african-language-feature african-centre-entry" type="button" data-african-centre="language-culture-memory">
                         <span class="feature-number">03</span>
                         <span class="feature-content">
                             <span class="feature-kicker">DOCUMENTARY ARCHIVE</span>
                             <strong>Language, Culture &amp; Memory</strong>
                             <span>Encounter stories that connect language with identity, history, community and living heritage.</span>
-                            <small>Featured video: Matthew Onah on the Gabu Kingship Crisis</small>
                         </span>
-                        <button class="feature-video-action" type="button" data-voh-video-id="africa-gabu-kingship-crisis">WATCH VIDEO →</button>
-                    </div>
+                        <span class="feature-action">ENTER CENTRE →</span>
+                    </button>
 
                 </div>
             </div>
@@ -210,20 +208,74 @@ if (window.VoicesVisitorEngine && typeof window.VoicesVisitorEngine.startVisitor
 
         document.body.appendChild(overlay);
 
-        /* Featured African videos use the museum's existing curated video viewer. */
-        overlay.querySelectorAll(".feature-video-action").forEach(button => {
+        /* Each African collection has its own expandable centre.
+           Videos are selected inside the centre, keeping the museum entrance uncluttered. */
+        overlay.querySelectorAll(".african-centre-entry").forEach(button => {
             button.addEventListener("click", function(event){
                 event.preventDefault();
                 event.stopPropagation();
-                const videoId = button.getAttribute("data-voh-video-id");
-                const item = (window.MuseumVideoCollection || []).find(video => video.id === videoId);
-                if(item && window.MuseumVideoEngine && typeof window.MuseumVideoEngine.openVideo === "function"){
-                    window.MuseumVideoEngine.openVideo(item);
-                }else if(item && item.videoUrl){
-                    window.open(item.videoUrl, "_blank", "noopener,noreferrer");
-                }
+                openAfricanCollectionCentre(button.getAttribute("data-african-centre"));
             });
         });
+
+        function openAfricanCollectionCentre(centreId){
+            const centres = {
+                "african-voices": {
+                    eyebrow: "LANGUAGES OF AFRICA",
+                    title: "Explore African Language Voices",
+                    description: "Songs, spoken expressions and documentary voices celebrating Africa's linguistic diversity."
+                },
+                "language-culture-memory": {
+                    eyebrow: "DOCUMENTARY ARCHIVE",
+                    title: "Language, Culture & Memory",
+                    description: "Stories, histories and community perspectives connecting language with identity and living heritage."
+                }
+            };
+            const centre = centres[centreId];
+            if(!centre) return;
+            const videos = (window.MuseumVideoCollection || []).filter(item => item.africanCentre === centreId);
+            const existing = overlay.querySelector(".african-collection-centre");
+            if(existing) existing.remove();
+
+            const centrePanel = document.createElement("section");
+            centrePanel.className = "african-collection-centre";
+            centrePanel.setAttribute("role","dialog");
+            centrePanel.setAttribute("aria-modal","true");
+            centrePanel.setAttribute("aria-label",centre.title);
+            centrePanel.innerHTML = `
+                <div class="african-collection-centre-card">
+                    <button class="african-centre-close" type="button" aria-label="Return to African Languages Museum">×</button>
+                    <div class="african-languages-experience-eyebrow">${centre.eyebrow}</div>
+                    <h2>${centre.title}</h2>
+                    <p class="african-centre-intro">${centre.description}</p>
+                    <div class="african-centre-video-grid">
+                        ${videos.length ? videos.map(item => `
+                            <article class="african-centre-video-card">
+                                <div class="african-centre-video-meta">${item.language || "African languages"} · ${item.source || "Voices of Humanity"}</div>
+                                <h3>${item.title}</h3>
+                                <p>${item.description}</p>
+                                <button type="button" class="feature-action african-centre-watch" data-centre-video="${item.id}">WATCH VIDEO →</button>
+                            </article>
+                        `).join("") : '<p class="african-centre-empty">New recordings and documentaries will be added to this collection.</p>'}
+                    </div>
+                </div>`;
+            overlay.appendChild(centrePanel);
+            centrePanel.querySelector(".african-centre-close").addEventListener("click",() => centrePanel.remove());
+            centrePanel.querySelectorAll(".african-centre-watch").forEach(watch => {
+                watch.addEventListener("click",() => {
+                    const item = videos.find(video => video.id === watch.getAttribute("data-centre-video"));
+                    if(item && window.MuseumVideoEngine && typeof window.MuseumVideoEngine.openVideo === "function"){
+                        window.MuseumVideoEngine.openVideo(item);
+                    }else if(item && item.videoUrl){
+                        window.open(item.videoUrl,"_blank","noopener,noreferrer");
+                    }
+                });
+            });
+            centrePanel.addEventListener("keydown",event => {
+                if(event.key === "Escape") centrePanel.remove();
+            });
+            centrePanel.querySelector(".african-centre-close").focus();
+        }
 
         const close = overlay.querySelector(".african-languages-close-hit-zone");
         function closeExperience(event){
