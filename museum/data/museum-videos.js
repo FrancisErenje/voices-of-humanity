@@ -54,6 +54,28 @@ window.MuseumVideoCollection = [
   },
 
   {
+    id: "africa-grandmother-children",
+    building: "africaMuseum",
+    region: "Africa",
+    language: "Igede",
+    title: "Grandmother and Children Singing Together",
+    description: "A family song shared across generations, featuring an older woman and children singing in Igede with a little English. Preserved as a living community voice.",
+    source: "Voices of Humanity",
+    videoUrl: "https://www.youtube.com/watch?v=yrGiPsN2gck"
+  },
+
+  {
+    id: "africa-gabu-kingship-crisis",
+    building: "africaMuseum",
+    region: "Africa",
+    language: "Gabu community",
+    title: "Matthew Onah on the Gabu Kingship Crisis",
+    description: "Matthew Onah shares his perspective on the happenings in Gabu in relation to the kingship crisis.",
+    source: "Matthew Onah",
+    videoUrl: "https://www.youtube.com/watch?v=8z3cZy0yU9Q"
+  },
+
+  {
     id: "asia-koro",
     building: "asiaMuseum",
     region: "Asia",
