@@ -182,22 +182,26 @@ if (window.VoicesVisitorEngine && typeof window.VoicesVisitorEngine.startVisitor
                         <span class="feature-action">ENTER CENTRE →</span>
                     </a>
 
-                    <div class="african-language-feature">
+                    <div class="african-language-feature african-feature-with-video">
                         <span class="feature-number">02</span>
                         <span class="feature-content">
                             <span class="feature-kicker">LANGUAGES OF AFRICA</span>
                             <strong>Explore African Language Voices</strong>
                             <span>Discover the museum's growing collection of African languages, documentaries and cultural records.</span>
+                            <small>Featured video: Grandmother and Children Singing Together</small>
                         </span>
+                        <button class="feature-video-action" type="button" data-voh-video-id="africa-grandmother-children">WATCH VIDEO →</button>
                     </div>
 
-                    <div class="african-language-feature">
+                    <div class="african-language-feature african-feature-with-video">
                         <span class="feature-number">03</span>
                         <span class="feature-content">
                             <span class="feature-kicker">DOCUMENTARY ARCHIVE</span>
                             <strong>Language, Culture &amp; Memory</strong>
                             <span>Encounter stories that connect language with identity, history, community and living heritage.</span>
+                            <small>Featured video: Matthew Onah on the Gabu Kingship Crisis</small>
                         </span>
+                        <button class="feature-video-action" type="button" data-voh-video-id="africa-gabu-kingship-crisis">WATCH VIDEO →</button>
                     </div>
 
                 </div>
@@ -205,6 +209,21 @@ if (window.VoicesVisitorEngine && typeof window.VoicesVisitorEngine.startVisitor
         `;
 
         document.body.appendChild(overlay);
+
+        /* Featured African videos use the museum's existing curated video viewer. */
+        overlay.querySelectorAll(".feature-video-action").forEach(button => {
+            button.addEventListener("click", function(event){
+                event.preventDefault();
+                event.stopPropagation();
+                const videoId = button.getAttribute("data-voh-video-id");
+                const item = (window.MuseumVideoCollection || []).find(video => video.id === videoId);
+                if(item && window.MuseumVideoEngine && typeof window.MuseumVideoEngine.openVideo === "function"){
+                    window.MuseumVideoEngine.openVideo(item);
+                }else if(item && item.videoUrl){
+                    window.open(item.videoUrl, "_blank", "noopener,noreferrer");
+                }
+            });
+        });
 
         const close = overlay.querySelector(".african-languages-close-hit-zone");
         function closeExperience(event){
