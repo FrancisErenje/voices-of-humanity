@@ -143,40 +143,42 @@
 
   function pointInside(el, x, y) {
     if (!el || !el.getBoundingClientRect) return false;
-    var rect = el.getBoundingClientRect();
+    var hit = el.querySelector && el.querySelector(":scope > .full-building-hit-surface");
+    var rect = hit && hit.getBoundingClientRect ? hit.getBoundingClientRect() : el.getBoundingClientRect();
+    if (!rect || rect.width <= 0 || rect.height <= 0) rect = el.getBoundingClientRect();
     return rect.width > 0 && rect.height > 0 &&
-      x >= rect.left - 4 && x <= rect.right + 4 &&
-      y >= rect.top - 72 && y <= rect.bottom + 8;
+      x >= rect.left && x <= rect.right &&
+      y >= rect.top && y <= rect.bottom;
   }
 
   function handleClick(event) {
     if ((event.type !== "click" && event.type !== "pointerup" && event.type !== "pointerdown") || ignored(event)) return;
 
     var target = event.target;
-
-    /* Africa is handled by the earlier museum/index.html recovery layer.
-       Keep this repair layer focused on the Americas Museum so two global
-       capture handlers cannot compete for the same African building gesture. */
-    if ((target && target.closest && target.closest("#africaMuseum, #africaComplex .full-building-hit-surface")) ||
-        (typeof event.clientX === "number" && typeof event.clientY === "number" &&
-         pointInside(document.getElementById("africaMuseum"), event.clientX, event.clientY))) {
-      return;
-    }
-
     var id = null;
+
+    /* Handle Africa here as well as Americas. Use the actual transparent
+       building button's screen rectangle so camera/scene layers cannot
+       swallow the completed gesture after the continental position swap. */
     if (target && target.closest &&
+        target.closest("#africaMuseum, #africaComplex .full-building-hit-surface")) {
+      id = "africaMuseum";
+    } else if (target && target.closest &&
         target.closest("#americasMuseum, #americasComplex .full-building-hit-surface")) {
       id = "americasMuseum";
     }
 
-    /* If a scene/camera layer became the event target, recover the Americas
-       Museum by its actual on-screen building rectangle. */
-    if (!id && typeof event.clientX === "number" && typeof event.clientY === "number" &&
-        pointInside(document.getElementById("americasMuseum"), event.clientX, event.clientY)) {
-      id = "americasMuseum";
+    /* If a scene/camera layer became the event target, recover against the
+       visible hit-surface rectangle for either continental museum. */
+    if (!id && typeof event.clientX === "number" && typeof event.clientY === "number") {
+      if (pointInside(document.getElementById("africaMuseum"), event.clientX, event.clientY)) {
+        id = "africaMuseum";
+      } else if (pointInside(document.getElementById("americasMuseum"), event.clientX, event.clientY)) {
+        id = "americasMuseum";
+      }
     }
     if (!id) return;
-    /* Americas opens on the completed gesture. */
+    /* Open on release/click, never on pointerdown, to avoid double toggles. */
     if (event.type === "pointerdown") return;
 
     event.preventDefault();
