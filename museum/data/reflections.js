@@ -6,6 +6,16 @@
 
 window.ReflectionGardenCollection = {
   current: {
+    number: "143",
+    date: "SUNDAY, DECEMBER 20, 2026",
+    heading: "A GIFT THAT CAN BE PASSED ON",
+    quote: "The most useful gifts often give another person the ability to do something for themselves.",
+    note: "A tool may solve an immediate problem, but teaching someone how to use it can create lasting independence. Advice, a skill, a contact or access to knowledge can open opportunities beyond the original moment. Giving well means paying attention to what will genuinely help, rather than assuming we know what another person needs. A gift becomes a legacy when its value continues beyond the act of giving.",
+    image: "",
+    format: "text"
+  },
+  archive: [
+  {
     number: "142",
     date: "SATURDAY, DECEMBER 19, 2026",
     heading: "THE WORK OF REPAIR",
@@ -14,7 +24,6 @@ window.ReflectionGardenCollection = {
     image: "",
     format: "text"
   },
-  archive: [
   {
     number: "141",
     date: "FRIDAY, DECEMBER 18, 2026",
