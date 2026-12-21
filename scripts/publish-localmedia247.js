@@ -47,7 +47,7 @@ function categoryFor(title, description, region) {
   const s = (title + " " + description).toLowerCase();
   // The international RSS feed must never be labelled as Nigerian news
   // merely because its headline contains a topic such as football or politics.
-  if (region === "World" || /\\b(uk|united kingdom|britain|british|london)\\b/i.test(t)) return "WORLD · INTERNATIONAL NEWS";
+  if (region === "World" || /\b(uk|united kingdom|britain|british|london)\b/i.test(t)) return "WORLD · INTERNATIONAL NEWS";
   if (/avengers|marvel|hollywood|north american box office|box office record|disney|warner bros/i.test(t) && !/nigeria|nigerian|nollywood/i.test(t)) return "CULTURE & ENTERTAINMENT · INTERNATIONAL";
   const internationalSports = /manchester united|man utd|arsenal|chelsea|liverpool|manchester city|real madrid|barcelona|premier league|la liga|serie a|bundesliga|champions league|nba|wnba|miami heat|messi|tevez|argentina|nfl|formula one|formula 1/i;
   const nigeriaSports = /super eagles|nigeria|nigerian|npfl|nff|d'tigress|d'tigers|flying eagles|falconets/i;
@@ -79,7 +79,7 @@ function locationFor(title, description, region) {
   if (/avengers|marvel|hollywood|north american box office|box office record|disney|warner bros/i.test(title) && !/nigeria|nigerian|nollywood/i.test(title)) return "International";
   if (/manchester united|man utd|arsenal|chelsea|liverpool|manchester city|real madrid|barcelona|premier league|la liga|serie a|bundesliga|champions league|nba|wnba|miami heat|messi|tevez|argentina|nfl|formula one|formula 1/i.test(title) && !/super eagles|nigeria|nigerian|npfl|nff/i.test(title)) return "International";
   if (/\b(Oyo|Kano|Bauchi|Gombe)\b/i.test(s)) { const match = s.match(/\b(Oyo|Kano|Bauchi|Gombe)\b/i); return match[1][0].toUpperCase() + match[1].slice(1).toLowerCase() + " State, Nigeria"; }
-  if (/\b(london|united kingdom|uk parliament|britain|british)\b/i.test(s)) return "United Kingdom";
+  if (/\b(uk|london|united kingdom|uk parliament|britain|british)\b/i.test(s)) return "United Kingdom";
   if (/\b(united states|u\.s\.|washington dc|new york)\b/i.test(s)) return "United States";
   if (/\b(ghana|accra)\b/i.test(s)) return "Ghana";
   if (/\b(kenya|nairobi)\b/i.test(s)) return "Kenya";
