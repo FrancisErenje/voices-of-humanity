@@ -48,7 +48,7 @@ function categoryFor(title, description, region) {
   // The international RSS feed must never be labelled as Nigerian news
   // merely because its headline contains a topic such as football or politics.
   if (region === "World") return "WORLD · INTERNATIONAL NEWS";
-  const internationalSports = /manchester united|man utd|arsenal|chelsea|liverpool|manchester city|real madrid|barcelona|premier league|la liga|serie a|bundesliga|champions league|nba|nfl|formula one|formula 1/i;
+  const internationalSports = /manchester united|man utd|arsenal|chelsea|liverpool|manchester city|real madrid|barcelona|premier league|la liga|serie a|bundesliga|champions league|nba|wnba|miami heat|messi|tevez|argentina|nfl|formula one|formula 1/i;
   const nigeriaSports = /super eagles|nigeria|nigerian|npfl|nff|d'tigress|d'tigers|flying eagles|falconets/i;
   if (internationalSports.test(t) && !nigeriaSports.test(t)) return "SPORTS · INTERNATIONAL";
   const titleRules = [
@@ -120,13 +120,21 @@ async function main() {
   const failed = settled.filter(x => x.status === "rejected").map(x => x.reason.message);
   const entries = settled.filter(x => x.status === "fulfilled").flatMap(x => x.value);
   const seen = new Set();
+  const seenTitles = [];
+  const stopWords = new Set(["after","about","amid","ahead","against","among","announces","announce","announced","been","before","could","during","from","gets","into","more","news","nigeria","nigerian","over","plans","says","said","state","than","that","their","there","these","this","those","through","under","urges","urged","were","while","with","will","would","2026","2027"]);
   const eligible = entries.filter(item => {
     const age = now.getTime() - item.date.getTime();
     if (age < 0 || age > WINDOW_MS) return false;
     const key = item.url.replace(/\/$/, "").toLowerCase();
     const titleKey = item.title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-    if (seen.has(key) || seen.has(titleKey)) return false;
-    seen.add(key); seen.add(titleKey); return true;
+    const tokens = new Set(titleKey.split(/\s+/).filter(word => word.length > 3 && !stopWords.has(word)));
+    const nearDuplicate = seenTitles.some(previous => {
+      const overlap = [...tokens].filter(word => previous.has(word)).length;
+      const similarity = overlap / Math.max(1, Math.min(tokens.size, previous.size));
+      return overlap >= 4 && similarity >= 0.4;
+    });
+    if (seen.has(key) || seen.has(titleKey) || nearDuplicate) return false;
+    seen.add(key); seen.add(titleKey); seenTitles.push(tokens); return true;
   }).sort((a, b) => b.date - a.date).slice(0, MAX_STORIES);
   const limitedEdition = eligible.length < MIN_STORIES;
   const stories = eligible.map((item, i) => {
