@@ -205,6 +205,42 @@
         "Be the person who plants trees. Your greatest contribution to the world may be something that continues growing long after you are gone."
       ]
     }
+    ,
+    {
+      id:"the-air-they-refused-to-give-up-on",
+      title:"The Air They Refused to Give Up On",
+      category:"TRUE STORY · Environment & Citizen Action",
+      tagline:"Eight years of persistence. One landmark vote. And a fight that is not over.",
+      summary:"A citizen-led Thai coalition helped push a landmark clean-air law through Parliament after years of organising, public advocacy and persistence.",
+      dateLabel:"21 December 2026",
+      imageUrl:"https://i.guim.co.uk/img/media/0ece797a5c6283635f28411f2b3014976b50e55c/626_91_3961_3309/master/3961.jpg?crop=none&dpr=1&s=none&width=1200",
+      imageAlt:"Weenarin Lulitanonda, co-founder of Thailand's Clean Air Network.",
+      imageCredit:"Photograph: Luke Duggleby / The Guardian",
+      sources:[
+        {label:"The Guardian — The activists who fought for clean air for eight years",url:"https://www.theguardian.com/world/2026/dec/09/clean-air-act-thailand-approved-after-8-year-battle-pollution-bangkok"},
+        {label:"UN Human Rights — Clean Air Bill hailed as a milestone",url:"https://www.ohchr.org/en/press-releases/2026/12/milestone-thailand-and-region-un-expert-celebrates-passage-clean-air-bill"},
+        {label:"The Nation Thailand — Preparations for implementation",url:"https://www.nationthailand.com/news/policy/40074561"}
+      ],
+      paragraphs:[
+        "For millions of people, polluted air is not an abstract environmental issue. It is part of the journey to school, the walk to work, the afternoon spent selling goods beside a busy road, and the night when a child struggles to breathe comfortably.",
+        "In Thailand, seasonal haze has repeatedly affected cities including Bangkok and Chiang Mai. Fine particles known as PM2.5 can penetrate deep into the respiratory system, making air pollution a serious public-health concern.",
+        "In 2018, Weenarin Lulitanonda found herself confronting that problem in a deeply personal way. Unhealthy air in Bangkok was interfering with her ability to run marathons. Rather than treating the experience as an inconvenience she had to endure, she began asking why the problem was not being addressed more decisively.",
+        "She became a co-founder of the Thailand Clean Air Network, a citizen-led coalition. Alongside other volunteers, campaigners, scientists and supporters, the network worked to turn public concern into a demand for stronger protection.",
+        "Their work was not limited to posting complaints or making speeches. They organised public actions, collected signatures, took part in parliamentary discussions and pressed lawmakers to recognise that clean air is connected to health, dignity and the right to a safe environment.",
+        "The process was long and complicated. Proposals moved through political debate and legislative review. The campaign faced delays and resistance, while the people affected by pollution continued to live with the consequences.",
+        "Then, on 30 November 2026, Thailand's Senate approved the revised Clean Air Management Bill without a vote against, completing its passage through Parliament. The House of Representatives had approved the revised text days earlier.",
+        "The legislation recognises the public's right to clean air and provides a framework for stronger air-quality monitoring, public access to pollution information, participation in environmental decisions and action against polluters. It also establishes a Clean Air Fund intended to support pollution-reduction measures.",
+        "The United Nations Special Rapporteur on the human right to a clean, healthy and sustainable environment described the bill's passage as a milestone for Thailand and the region. The legislation also reflects the principle that those responsible for pollution should bear responsibility for the harm they cause.",
+        "For Weenarin and the other campaigners, the parliamentary decision represented the culmination of years of persistence. Their work helped move clean air from a concern voiced by citizens into a national legislative priority.",
+        "But this is not a story of a problem that has suddenly disappeared. At the time of this edition, the bill was awaiting royal assent, and government agencies were preparing the institutions and regulations needed for implementation. The real test will be whether the law is enforced effectively and whether people experience cleaner air in their daily lives.",
+        "That distinction matters. A law on paper cannot, by itself, remove smoke from the sky. Monitoring must work. Polluters must be held accountable. Public information must be accessible. Communities must be able to participate, and the resources promised by the law must reach the work they are meant to support.",
+        "Still, the campaign offers a powerful lesson: people who are affected by a problem are not powerless to shape the response. Organised citizens can bring evidence, persistence and public pressure to places where decisions are made.",
+        "The campaign did not succeed because one person could solve an entire country's air pollution crisis. It advanced because people kept working together, even when progress was slow and the outcome uncertain.",
+        "The next chapter belongs to the institutions responsible for implementation—and to the citizens who will continue watching, asking questions and demanding results.",
+        "Clean air is invisible when it is safe, but its absence can shape every part of life. Protecting it is not a favour to one group. It is a responsibility owed to everyone."
+      ]
+    }
+
   ];
   function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;}
   function init(){
@@ -222,12 +258,28 @@
     const close=el("button","story-story-close","×");close.type="button";close.setAttribute("aria-label","Close Story Story");head.appendChild(close);
     const body=el("div","story-story-body"),list=el("div","story-story-list"),reading=el("article","story-story-reading"),footer=el("div","story-story-footer","New original stories will be added here regularly. Stories and images are presented within the Voices of Humanity Museum.");
     body.append(list,reading,footer);card.append(head,body);overlay.appendChild(card);document.body.appendChild(overlay);
-    stories.sort((a,b)=>(a.id==="the-second-pair-of-shoes"?-1:b.id==="the-second-pair-of-shoes"?1:0));
+    stories.sort((a,b)=>(a.id==="the-air-they-refused-to-give-up-on"?-1:b.id==="the-air-they-refused-to-give-up-on"?1:a.id==="the-second-pair-of-shoes"?-1:b.id==="the-second-pair-of-shoes"?1:0));
     let selected=0;
     function renderStory(index){
       selected=index;list.replaceChildren();stories.forEach((story,i)=>{const b=el("button","story-story-item");b.type="button";b.setAttribute("aria-pressed",String(i===index));b.append(el("span","",story.category),el("strong","",story.title),el("p","",story.summary));b.addEventListener("click",()=>renderStory(i));list.appendChild(b);});
-      const story=stories[index];reading.replaceChildren();reading.append(el("h3","",story.title),el("p","story-story-tagline",story.tagline));
+      const story=stories[index];reading.replaceChildren();
+      if(story.imageUrl){
+        const figure=el("figure","story-story-figure");
+        const image=el("img","story-story-image");
+        image.src=story.imageUrl;image.alt=story.imageAlt||story.title;image.loading="lazy";
+        figure.appendChild(image);
+        if(story.imageCredit)figure.appendChild(el("figcaption","story-story-image-credit",story.imageCredit));
+        reading.appendChild(figure);
+      }
+      reading.append(el("h3","",story.title),el("p","story-story-tagline",story.tagline));
       story.paragraphs.forEach(p=>reading.appendChild(el("p","",p)));
+      if(story.sources&&story.sources.length){
+        const sourceBox=el("section","story-story-sources");
+        sourceBox.appendChild(el("h4","","Sources & further reading"));
+        const sourceList=el("ul","");
+        story.sources.forEach(source=>{const li=el("li","");const link=el("a","",source.label);link.href=source.url;link.target="_blank";link.rel="noopener noreferrer";li.appendChild(link);sourceList.appendChild(li);});
+        sourceBox.appendChild(sourceList);reading.appendChild(sourceBox);
+      }
     }
     function open(){renderStory(selected);overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";close.focus();}
     function shut(){overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");document.body.style.overflow="";pavilion.focus();}
