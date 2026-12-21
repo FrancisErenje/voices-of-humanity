@@ -53,7 +53,7 @@ jobs:
             echo "No LocalMedia247 change was needed."
           else
             git commit -m "Publish automatic LocalMedia247 news edition"
-            git pull --rebase origin main
+            git pull --rebase -X theirs origin main
             git push
           fi
 
