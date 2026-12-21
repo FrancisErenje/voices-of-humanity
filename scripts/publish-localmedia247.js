@@ -76,7 +76,7 @@ function locationFor(title, description, region) {
     if (re.test(s)) return state + " State, Nigeria";
   }
   if (/manchester united|man utd|arsenal|chelsea|liverpool|manchester city|real madrid|barcelona|premier league|la liga|serie a|bundesliga|champions league|nba|wnba|miami heat|messi|tevez|argentina|nfl|formula one|formula 1/i.test(title) && !/super eagles|nigeria|nigerian|npfl|nff/i.test(title)) return "International";
-  if (/\\b(Oyo|Kano|Bauchi|Gombe)\\b/i.test(s)) { const match = s.match(/\\b(Oyo|Kano|Bauchi|Gombe)\\b/i); return match[1][0].toUpperCase() + match[1].slice(1).toLowerCase() + " State, Nigeria"; }
+  if (/\b(Oyo|Kano|Bauchi|Gombe)\b/i.test(s)) { const match = s.match(/\b(Oyo|Kano|Bauchi|Gombe)\b/i); return match[1][0].toUpperCase() + match[1].slice(1).toLowerCase() + " State, Nigeria"; }
   if (/\b(london|united kingdom|uk parliament|britain|british)\b/i.test(s)) return "United Kingdom";
   if (/\b(united states|u\.s\.|washington dc|new york)\b/i.test(s)) return "United States";
   if (/\b(ghana|accra)\b/i.test(s)) return "Ghana";
@@ -144,7 +144,7 @@ async function main() {
     summary = summary.replace(/\s*(?:Read More|Read more):?\s*https?:\/\/\S+/gi, "")
       .replace(/\s*The post .+? appeared first on .+?\.?$/i, "")
       .replace(/\s+/g, " ").trim();
-    if (/^this is a breaking news story\\.?$/i.test(summary)) {
+    if (/^this is a breaking news story\.?$/i.test(summary)) {
       summary = item.title + ". Read the original report for details.";
     }
     if (summary.length > 520) {
