@@ -48,7 +48,7 @@ function categoryFor(title, description, region) {
   // merely because its headline contains a topic such as football or politics.
   if (region === "World") return "WORLD · INTERNATIONAL NEWS";
   const internationalSports = /manchester united|man utd|arsenal|chelsea|liverpool|manchester city|real madrid|barcelona|premier league|la liga|serie a|bundesliga|champions league|nba|nfl|formula one|formula 1/i;
-  const nigeriaSports = /super eagles|nigeria|nigerian|npfl|nff|d\\u0027tigress|d\\u0027tigers|flying eagles|falconets/i;
+  const nigeriaSports = /super eagles|nigeria|nigerian|npfl|nff|d'tigress|d'tigers|flying eagles|falconets/i;
   if (internationalSports.test(t) && !nigeriaSports.test(t)) return "SPORTS · INTERNATIONAL";
   const titleRules = [
     ["NIGERIA · SPORTS", /football|soccer|caf |fifa|premier league|champions league|player of the year|match|tournament|athlete|sport/],
@@ -73,8 +73,9 @@ function locationFor(title, description, region) {
     const re = new RegExp("\\b" + state + "\\s+State\\b", "i");
     if (re.test(s)) return state + " State, Nigeria";
   }
+  if (/manchester united|man utd|arsenal|chelsea|liverpool|manchester city|real madrid|barcelona|premier league|la liga|serie a|bundesliga|champions league|nba|nfl|formula one|formula 1/i.test(title) && !/super eagles|nigeria|nigerian|npfl|nff/i.test(title)) return "International";
   if (/\b(london|united kingdom|uk parliament|britain|british)\b/i.test(s)) return "United Kingdom";
-  if (/\b(united states|u\\.s\\.|washington dc|new york)\b/i.test(s)) return "United States";
+  if (/\b(united states|u\.s\.|washington dc|new york)\b/i.test(s)) return "United States";
   if (/\b(ghana|accra)\b/i.test(s)) return "Ghana";
   if (/\b(kenya|nairobi)\b/i.test(s)) return "Kenya";
   if (/\b(south africa|johannesburg|pretoria)\b/i.test(s)) return "South Africa";
@@ -129,9 +130,9 @@ async function main() {
   const limitedEdition = eligible.length < MIN_STORIES;
   const stories = eligible.map((item, i) => {
     let summary = item.description || (item.title + ". Read the original report for details.");
-    summary = summary.replace(/\\s*(?:Read More|Read more):?\\s*https?:\\/\\/\\S+/gi, "")
-      .replace(/\\s*The post .+? appeared first on .+?\\.?$/i, "")
-      .replace(/\\s+/g, " ").trim();
+    summary = summary.replace(/\s*(?:Read More|Read more):?\s*https?:\/\/\S+/gi, "")
+      .replace(/\s*The post .+? appeared first on .+?\.?$/i, "")
+      .replace(/\s+/g, " ").trim();
     if (summary.length > 520) {
       const shortened = summary.slice(0, 520);
       const boundary = shortened.lastIndexOf(". ");
@@ -150,7 +151,7 @@ async function main() {
     };
   });
   if (!stories.length) {
-    stories.push({ id: "lm247-no-verified-stories-" + today.iso.replace(/-/g, ""), category: "EDITORIAL UPDATE", location: "Nigeria", headline: "No new stories passed the freshness check", summary: "LocalMedia247 checked its configured news feeds, but no distinct, date-verified reports were available in the previous 24 hours. We are not carrying forward yesterday\\u0027s headlines. Please check again at the next scheduled update.", source: "LocalMedia247 · Automated status notice", url: "", visual: "📰", featured: true, imageUrl: "https://voicesofhumanity.world/museum/images/news/lm247-daily-briefing.jpg", imageAlt: "LocalMedia247 editorial briefing illustration", imageCredit: "LocalMedia247 editorial illustration" });
+    stories.push({ id: "lm247-no-verified-stories-" + today.iso.replace(/-/g, ""), category: "EDITORIAL UPDATE", location: "Nigeria", headline: "No new stories passed the freshness check", summary: "LocalMedia247 checked its configured news feeds, but no distinct, date-verified reports were available in the previous 24 hours. We are not carrying forward yesterday's headlines. Please check again at the next scheduled update.", source: "LocalMedia247 · Automated status notice", url: "", visual: "📰", featured: true, imageUrl: "https://voicesofhumanity.world/museum/images/news/lm247-daily-briefing.jpg", imageAlt: "LocalMedia247 editorial briefing illustration", imageCredit: "LocalMedia247 editorial illustration" });
   }
   const payload = {
     date: today.iso,
