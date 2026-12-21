@@ -48,6 +48,7 @@ function categoryFor(title, description, region) {
   // The international RSS feed must never be labelled as Nigerian news
   // merely because its headline contains a topic such as football or politics.
   if (region === "World") return "WORLD · INTERNATIONAL NEWS";
+  if (/avengers|marvel|hollywood|north american box office|box office record|disney|warner bros/i.test(t) && !/nigeria|nigerian|nollywood/i.test(t)) return "CULTURE & ENTERTAINMENT · INTERNATIONAL";
   const internationalSports = /manchester united|man utd|arsenal|chelsea|liverpool|manchester city|real madrid|barcelona|premier league|la liga|serie a|bundesliga|champions league|nba|wnba|miami heat|messi|tevez|argentina|nfl|formula one|formula 1/i;
   const nigeriaSports = /super eagles|nigeria|nigerian|npfl|nff|d'tigress|d'tigers|flying eagles|falconets/i;
   if (internationalSports.test(t) && !nigeriaSports.test(t)) return "SPORTS · INTERNATIONAL";
@@ -55,7 +56,7 @@ function categoryFor(title, description, region) {
     ["NIGERIA · SPORTS", /football|soccer|caf |fifa|premier league|champions league|player of the year|match|tournament|athlete|sport/],
     ["NIGERIA · POLITICS & GOVERNANCE", /president|governor|minister|senate|house of representatives|election|government|politic|assembly|apc |pdp |labour party/],
     ["NIGERIA · ECONOMY & BUSINESS", /econom|business|market|naira|bank|tax|trade|inflation|budget|oil price|investment/],
-    ["NIGERIA · EDUCATION", /school|university|education|student|teacher|exam|admission|utme|jamb/],
+    ["NIGERIA · EDUCATION & SKILLS", /school|university|education|student|teacher|exam|admission|utme|jamb|training|skills|vocational/],
     ["NIGERIA · HEALTH", /health|hospital|disease|doctor|vaccine|medical|outbreak/],
     ["NIGERIA · CULTURE & ENTERTAINMENT", /bobrisky|actor|actress|singer|musician|celebrity|nollywood|film|movie|music|album|concert/],
     ["NIGERIA · SECURITY", /security|attack|police|army|military|kidnap|terror|bandit|dss|ipob|suspect|abduct|arrest|detain/],
@@ -75,6 +76,7 @@ function locationFor(title, description, region) {
     const re = new RegExp("\\b" + state + "\\s+State\\b", "i");
     if (re.test(s)) return state + " State, Nigeria";
   }
+  if (/avengers|marvel|hollywood|north american box office|box office record|disney|warner bros/i.test(title) && !/nigeria|nigerian|nollywood/i.test(title)) return "International";
   if (/manchester united|man utd|arsenal|chelsea|liverpool|manchester city|real madrid|barcelona|premier league|la liga|serie a|bundesliga|champions league|nba|wnba|miami heat|messi|tevez|argentina|nfl|formula one|formula 1/i.test(title) && !/super eagles|nigeria|nigerian|npfl|nff/i.test(title)) return "International";
   if (/\b(Oyo|Kano|Bauchi|Gombe)\b/i.test(s)) { const match = s.match(/\b(Oyo|Kano|Bauchi|Gombe)\b/i); return match[1][0].toUpperCase() + match[1].slice(1).toLowerCase() + " State, Nigeria"; }
   if (/\b(london|united kingdom|uk parliament|britain|british)\b/i.test(s)) return "United Kingdom";
@@ -106,6 +108,7 @@ function fallbackImage(item) {
   const base = "https://voicesofhumanity.world/museum/images/news/";
   if (item.region === "World") return base + "lm247-world-brief.svg";
   if (/court|justice|law|judge/.test(s)) return base + "lm247-courts-justice.svg";
+  if (/bobrisky|actor|actress|singer|musician|celebrity|nollywood|film|movie|music|album|concert|avengers|marvel|hollywood|box office/.test(s)) return base + "lm247-daily-briefing.jpg";
   if (/health|hospital|disease|doctor|vaccine|medical|outbreak/.test(s)) return base + "lm247-public-health.svg";
   if (/school|university|education|student|teacher|exam|admission|utme|jamb/.test(s)) return base + "lm247-education.svg";
   if (/electricity|power supply|energy|grid|solar|gas|pipeline|fuel/.test(s)) return base + "lm247-energy.svg";
@@ -124,7 +127,7 @@ async function main() {
   const seen = new Set();
   const seenTitles = [];
   const stopWords = new Set(["after","about","amid","ahead","against","among","announces","announce","announced","been","before","could","during","from","gets","into","more","news","nigeria","nigerian","over","plans","says","said","state","than","that","their","there","these","this","those","through","under","urges","urged","were","while","with","will","would","2026","2027"]);
-  const eligible = entries.filter(item => {
+  const eligible = entries.sort((a, b) => b.date - a.date).filter(item => {
     const age = now.getTime() - item.date.getTime();
     if (age < 0 || age > WINDOW_MS) return false;
     const key = item.url.replace(/\/$/, "").toLowerCase();
@@ -137,7 +140,7 @@ async function main() {
     });
     if (seen.has(key) || seen.has(titleKey) || nearDuplicate) return false;
     seen.add(key); seen.add(titleKey); seenTitles.push(tokens); return true;
-  }).sort((a, b) => b.date - a.date).slice(0, MAX_STORIES);
+  }).slice(0, MAX_STORIES);
   const limitedEdition = eligible.length < MIN_STORIES;
   const stories = eligible.map((item, i) => {
     let summary = item.description || (item.title + ". Read the original report for details.");
