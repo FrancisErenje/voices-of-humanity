@@ -9,6 +9,8 @@ on:
       - "scripts/publish-localmedia247.js"
       - "museum/data/lm247-news.js"
       - "museum/js/lm247-news-reader.js"
+      - "museum/js/story-story.js"
+      - "museum/css/story-story.css"
       - "museum/index.html"
   schedule:
     # Nigeria time (Africa/Lagos, UTC+1): 07:00, 13:00 and 19:00 daily.
