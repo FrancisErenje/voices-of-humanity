@@ -17,7 +17,9 @@ const FEEDS = [
   { name: "The Nation", url: "https://thenationonlineng.net/feed/", region: "Nigeria" },
   { name: "Channels Television", url: "https://www.channelstv.com/feed/", region: "Nigeria" },
   { name: "BBC News", url: "https://feeds.bbci.co.uk/news/world/rss.xml", region: "World" },
-  { name: "CNN", url: "https://rss.cnn.com/rss/edition.rss", region: "World" }
+  { name: "CNN", url: "https://rss.cnn.com/rss/edition.rss", region: "World" },
+  { name: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml", region: "World" },
+  { name: "Reuters", url: "https://www.reutersagency.com/feed/?best-topics=world&post_type=best", region: "World" }
 ];
 
 function lagosParts(date) {
@@ -45,6 +47,9 @@ function categoryFor(title, description, region) {
   // The international RSS feed must never be labelled as Nigerian news
   // merely because its headline contains a topic such as football or politics.
   if (region === "World") return "WORLD · INTERNATIONAL NEWS";
+  const internationalSports = /manchester united|man utd|arsenal|chelsea|liverpool|manchester city|real madrid|barcelona|premier league|la liga|serie a|bundesliga|champions league|nba|nfl|formula one|formula 1/i;
+  const nigeriaSports = /super eagles|nigeria|nigerian|npfl|nff|d\\u0027tigress|d\\u0027tigers|flying eagles|falconets/i;
+  if (internationalSports.test(t) && !nigeriaSports.test(t)) return "SPORTS · INTERNATIONAL";
   const titleRules = [
     ["NIGERIA · SPORTS", /football|soccer|caf |fifa|premier league|champions league|player of the year|match|tournament|athlete|sport/],
     ["NIGERIA · POLITICS & GOVERNANCE", /president|governor|minister|senate|house of representatives|election|government|politic|assembly|apc |pdp |labour party/],
@@ -101,6 +106,7 @@ function fallbackImage(item) {
   if (/school|university|education|student|teacher|exam|admission|utme|jamb/.test(s)) return base + "lm247-education.svg";
   if (/electricity|power supply|energy|grid|solar/.test(s)) return base + "lm247-energy.svg";
   if (/road|rail|airport|aviation|transport|traffic|crash/.test(s)) return base + "lm247-road-safety.svg";
+  if (/security|attack|police|army|military|kidnap|terror|bandit|troops/.test(s)) return base + "lm247-security-briefing.svg";
   if (/water|river|flood|climate|environment|erosion|pollution/.test(s)) return base + "lm247-niger-delta-waterways.svg";
   if (/econom|business|market|naira|bank|tax|trade|budget|investment/.test(s)) return base + "lm247-economy-illustration.svg";
   // Use a neutral briefing image instead of reusing a security graphic for unrelated stories.
@@ -120,9 +126,17 @@ async function main() {
     if (seen.has(key) || seen.has(titleKey)) return false;
     seen.add(key); seen.add(titleKey); return true;
   }).sort((a, b) => b.date - a.date).slice(0, MAX_STORIES);
-  if (eligible.length < MIN_STORIES) throw new Error("Only " + eligible.length + " distinct stories from the previous 24 hours were available; at least " + MIN_STORIES + " are required. Existing edition preserved. Feed errors: " + (failed.join("; ") || "none"));
+  const limitedEdition = eligible.length < MIN_STORIES;
   const stories = eligible.map((item, i) => {
-    const summary = item.description || (item.title + ". Read the original report for details.");
+    let summary = item.description || (item.title + ". Read the original report for details.");
+    summary = summary.replace(/\\s*(?:Read More|Read more):?\\s*https?:\\/\\/\\S+/gi, "")
+      .replace(/\\s*The post .+? appeared first on .+?\\.?$/i, "")
+      .replace(/\\s+/g, " ").trim();
+    if (summary.length > 520) {
+      const shortened = summary.slice(0, 520);
+      const boundary = shortened.lastIndexOf(". ");
+      summary = (boundary > 260 ? shortened.slice(0, boundary + 1) : shortened.trimEnd()) + "…";
+    }
     const sourceDate = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Lagos", day: "numeric", month: "long", year: "numeric" }).format(item.date);
     return {
       id: "lm247-" + slug(item.title) + "-" + today.iso.replace(/-/g, ""),
@@ -135,14 +149,21 @@ async function main() {
       imageCredit: item.imageUrl ? item.source + " RSS image; publisher terms should be checked before reuse" : "LocalMedia247 editorial illustration"
     };
   });
+  if (!stories.length) {
+    stories.push({ id: "lm247-no-verified-stories-" + today.iso.replace(/-/g, ""), category: "EDITORIAL UPDATE", location: "Nigeria", headline: "No new stories passed the freshness check", summary: "LocalMedia247 checked its configured news feeds, but no distinct, date-verified reports were available in the previous 24 hours. We are not carrying forward yesterday\\u0027s headlines. Please check again at the next scheduled update.", source: "LocalMedia247 · Automated status notice", url: "", visual: "📰", featured: true, imageUrl: "https://voicesofhumanity.world/museum/images/news/lm247-daily-briefing.jpg", imageAlt: "LocalMedia247 editorial briefing illustration", imageCredit: "LocalMedia247 editorial illustration" });
+  }
   const payload = {
     date: today.iso,
-    updatedLabel: today.label + " · " + stories.length + " STORIES · AUTOMATED RSS EDITION",
-    updateMode: "AUTOMATIC", cadenceLabel: "MORNING · AFTERNOON · EVENING", stories
+    updatedLabel: today.label + " · " + (eligible.length ? eligible.length + " STORIES" : "NO VERIFIED STORIES") + (limitedEdition ? " · LIMITED EDITION" : " · AUTOMATED RSS EDITION"),
+    updateMode: eligible.length ? (limitedEdition ? "LIMITED" : "AUTOMATIC") : "STATUS_ONLY",
+    editionStatus: eligible.length ? (limitedEdition ? "LIMITED" : "FULL") : "NO_VERIFIED_STORIES",
+    storyCount: eligible.length,
+    cadenceLabel: "MORNING · AFTERNOON · EVENING", stories
   };
   const output = "/*\n  LocalMedia247 — Living News Wall\n  Automatically assembled: " + today.label + "\n  Publisher-supplied RSS headlines and descriptions; not an independent fact-check.\n  Previous-24-hour filter and duplicate-link removal applied.\n*/\nwindow.LocalMedia247News = " + JSON.stringify(payload, null, 2) + ";\n";
   fs.writeFileSync(OUTPUT, output, "utf8");
-  console.log("Published " + stories.length + " LocalMedia247 stories for " + today.iso + ".");
+  console.log("Published " + eligible.length + " verified LocalMedia247 stories for " + today.iso + (limitedEdition ? " (limited edition)." : "."));
+  if (!eligible.length) console.log("Published a status notice instead of carrying forward stale headlines.");
   console.log("Successful feeds: " + settled.filter(x => x.status === "fulfilled").length + "/" + FEEDS.length + ".");
   if (failed.length) console.log("Feed warnings: " + failed.join(" | "));
 }
