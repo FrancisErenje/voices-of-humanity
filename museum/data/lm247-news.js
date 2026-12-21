@@ -27,6 +27,20 @@ window.LocalMedia247News = {
       "imageCredit": "LocalMedia247 editorial illustration"
     },
     {
+      "id": "lm247-egypt-s-iconic-singer-mohamed-mounir-dies-aged-72-20261221",
+      "category": "WORLD · INTERNATIONAL NEWS",
+      "location": "International",
+      "headline": "Egypt’s iconic singer Mohamed Mounir dies aged 72",
+      "summary": "This is a breaking news story.",
+      "source": "Al Jazeera · 21 December 2026",
+      "url": "https://www.aljazeera.com/news/2026/12/21/egypts-iconic-singer-mohamed-mounir-dies-aged-72?traffic_source=rss",
+      "visual": "📰",
+      "featured": true,
+      "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-world-brief.svg",
+      "imageAlt": "LocalMedia247 editorial illustration",
+      "imageCredit": "LocalMedia247 editorial illustration"
+    },
+    {
       "id": "lm247-makinde-urges-oyo-residents-to-support-adekanmbi-says-he-w-20261221",
       "category": "NIGERIA · POLITICS & GOVERNANCE",
       "location": "Nigeria",
@@ -41,22 +55,8 @@ window.LocalMedia247News = {
       "imageCredit": "LocalMedia247 editorial illustration"
     },
     {
-      "id": "lm247-messi-nets-hat-trick-in-tevez-farewell-match-in-argentina-20261221",
-      "category": "NIGERIA · SPORTS",
-      "location": "Nigeria",
-      "headline": "Messi nets hat-trick in Tevez farewell match in Argentina",
-      "summary": "Lionel Messi scored a hat-trick and Carlos Tevez four goals as the Apache XI beat Boca Juniors Legends 7-5 in Tevez’s farewell match at La Bombonera.",
-      "source": "PUNCH · 21 December 2026",
-      "url": "https://punchng.com/messi-nets-hat-trick-in-tevez-farewell-match-in-argentina/?utm_source=rss.punchng.com&utm_medium=web",
-      "visual": "📰",
-      "featured": true,
-      "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-daily-briefing.jpg",
-      "imageAlt": "LocalMedia247 editorial illustration",
-      "imageCredit": "LocalMedia247 editorial illustration"
-    },
-    {
       "id": "lm247-messi-scores-hat-trick-as-tevez-enjoys-star-studded-farewe-20261221",
-      "category": "NIGERIA · SPORTS",
+      "category": "SPORTS · INTERNATIONAL",
       "location": "Nigeria",
       "headline": "Messi scores hat-trick as Tevez enjoys star-studded farewell in Argentina",
       "summary": "Lionel Messi stole the spotlight at Carlos Tevez’s farewell match in Buenos Aires, scoring a hat-trick and providing two assists as several football legends gathered to celebrate the former Argentina international.",
