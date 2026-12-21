@@ -6,6 +6,16 @@
 
 window.ReflectionGardenCollection = {
   current: {
+    number: "144",
+    date: "MONDAY, DECEMBER 21, 2026",
+    heading: "THE VALUE OF PUBLIC SPACES",
+    quote: "Shared spaces remind us that community life depends on places everyone has a reason to care for.",
+    note: "Markets, roads, libraries, parks, water points and meeting places support activities that bring people together. When these spaces are neglected, the effects are felt by many; when they are maintained fairly, everyone can benefit. Public spaces require shared responsibility as well as effective institutions. Their condition tells a story about how a society values common life.",
+    image: "",
+    format: "text"
+  },
+  archive: [
+  {
     number: "143",
     date: "SUNDAY, DECEMBER 20, 2026",
     heading: "A GIFT THAT CAN BE PASSED ON",
@@ -14,7 +24,6 @@ window.ReflectionGardenCollection = {
     image: "",
     format: "text"
   },
-  archive: [
   {
     number: "142",
     date: "SATURDAY, DECEMBER 19, 2026",
