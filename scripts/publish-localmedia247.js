@@ -57,7 +57,8 @@ function categoryFor(title, description, region) {
     ["NIGERIA · ECONOMY & BUSINESS", /econom|business|market|naira|bank|tax|trade|inflation|budget|oil price|investment/],
     ["NIGERIA · EDUCATION", /school|university|education|student|teacher|exam|admission|utme|jamb/],
     ["NIGERIA · HEALTH", /health|hospital|disease|doctor|vaccine|medical|outbreak/],
-    ["NIGERIA · SECURITY", /security|attack|police|army|military|kidnap|terror|bandit/],
+    ["NIGERIA · CULTURE & ENTERTAINMENT", /bobrisky|actor|actress|singer|musician|celebrity|nollywood|film|movie|music|album|concert/],
+    ["NIGERIA · SECURITY", /security|attack|police|army|military|kidnap|terror|bandit|dss|ipob|suspect|abduct|arrest|detain/],
     ["NIGERIA · ENVIRONMENT & CLIMATE", /flood|climate|environment|rainfall|erosion|pollution/],
     ["NIGERIA · INFRASTRUCTURE & TRANSPORT", /road|rail|airport|aviation|transport|electricity|power supply/],
     ["NIGERIA · SOCIETY & PEOPLE", /community|worker|labour|women|children|youth|culture|humanitarian|mourns|tribute/]
@@ -74,7 +75,8 @@ function locationFor(title, description, region) {
     const re = new RegExp("\\b" + state + "\\s+State\\b", "i");
     if (re.test(s)) return state + " State, Nigeria";
   }
-  if (/manchester united|man utd|arsenal|chelsea|liverpool|manchester city|real madrid|barcelona|premier league|la liga|serie a|bundesliga|champions league|nba|nfl|formula one|formula 1/i.test(title) && !/super eagles|nigeria|nigerian|npfl|nff/i.test(title)) return "International";
+  if (/manchester united|man utd|arsenal|chelsea|liverpool|manchester city|real madrid|barcelona|premier league|la liga|serie a|bundesliga|champions league|nba|wnba|miami heat|messi|tevez|argentina|nfl|formula one|formula 1/i.test(title) && !/super eagles|nigeria|nigerian|npfl|nff/i.test(title)) return "International";
+  if (/\\b(Oyo|Kano|Bauchi|Gombe)\\b/i.test(s)) { const match = s.match(/\\b(Oyo|Kano|Bauchi|Gombe)\\b/i); return match[1][0].toUpperCase() + match[1].slice(1).toLowerCase() + " State, Nigeria"; }
   if (/\b(london|united kingdom|uk parliament|britain|british)\b/i.test(s)) return "United Kingdom";
   if (/\b(united states|u\.s\.|washington dc|new york)\b/i.test(s)) return "United States";
   if (/\b(ghana|accra)\b/i.test(s)) return "Ghana";
@@ -106,7 +108,7 @@ function fallbackImage(item) {
   if (/court|justice|law|judge/.test(s)) return base + "lm247-courts-justice.svg";
   if (/health|hospital|disease|doctor|vaccine|medical|outbreak/.test(s)) return base + "lm247-public-health.svg";
   if (/school|university|education|student|teacher|exam|admission|utme|jamb/.test(s)) return base + "lm247-education.svg";
-  if (/electricity|power supply|energy|grid|solar/.test(s)) return base + "lm247-energy.svg";
+  if (/electricity|power supply|energy|grid|solar|gas|pipeline|fuel/.test(s)) return base + "lm247-energy.svg";
   if (/road|rail|airport|aviation|transport|traffic|crash/.test(s)) return base + "lm247-road-safety.svg";
   if (/security|attack|police|army|military|kidnap|terror|bandit|troops/.test(s)) return base + "lm247-national-security.svg";
   if (/water|river|flood|climate|environment|erosion|pollution/.test(s)) return base + "lm247-niger-delta-waterways.svg";
@@ -142,10 +144,16 @@ async function main() {
     summary = summary.replace(/\s*(?:Read More|Read more):?\s*https?:\/\/\S+/gi, "")
       .replace(/\s*The post .+? appeared first on .+?\.?$/i, "")
       .replace(/\s+/g, " ").trim();
+    if (/^this is a breaking news story\\.?$/i.test(summary)) {
+      summary = item.title + ". Read the original report for details.";
+    }
     if (summary.length > 520) {
       const shortened = summary.slice(0, 520);
       const boundary = shortened.lastIndexOf(". ");
       summary = (boundary > 260 ? shortened.slice(0, boundary + 1) : shortened.trimEnd()) + "…";
+    } else if (summary.length > 120 && !/[.!?…]$/.test(summary)) {
+      const boundary = summary.lastIndexOf(" ");
+      if (boundary > 80) summary = summary.slice(0, boundary).trimEnd() + "…";
     }
     const sourceDate = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Lagos", day: "numeric", month: "long", year: "numeric" }).format(item.date);
     return {
