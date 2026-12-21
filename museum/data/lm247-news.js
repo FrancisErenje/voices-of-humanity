@@ -13,6 +13,20 @@ window.LocalMedia247News = {
   "cadenceLabel": "MORNING · AFTERNOON · EVENING",
   "stories": [
     {
+      "id": "lm247-homeless-people-support-uk-confident-on-christmas-target-20261221",
+      "category": "NIGERIA · POLITICS & GOVERNANCE",
+      "location": "Nigeria",
+      "headline": "Homeless people support: UK confident on Christmas target",
+      "summary": "The UK government says it is confident of meeting its Christmas pledge on rough sleepers after 5,800 people received offers of support in November.",
+      "source": "PUNCH · 21 December 2026",
+      "url": "https://punchng.com/homeless-people-support-uk-confident-on-christmas-target/?utm_source=rss.punchng.com&utm_medium=web",
+      "visual": "📰",
+      "featured": true,
+      "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-daily-briefing.jpg",
+      "imageAlt": "LocalMedia247 editorial illustration",
+      "imageCredit": "LocalMedia247 editorial illustration"
+    },
+    {
       "id": "lm247-2027-opposition-coalition-postpones-kano-unity-rally-over--20261221",
       "category": "NIGERIA · SECURITY",
       "location": "Kano State, Nigeria",
@@ -23,6 +37,20 @@ window.LocalMedia247News = {
       "visual": "📰",
       "featured": true,
       "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-national-security.svg",
+      "imageAlt": "LocalMedia247 editorial illustration",
+      "imageCredit": "LocalMedia247 editorial illustration"
+    },
+    {
+      "id": "lm247-egypt-s-iconic-singer-mohamed-mounir-dies-aged-72-20261221",
+      "category": "WORLD · INTERNATIONAL NEWS",
+      "location": "International",
+      "headline": "Egypt’s iconic singer Mohamed Mounir dies aged 72",
+      "summary": "Egypt’s iconic singer Mohamed Mounir dies aged 72. Read the original report for details.",
+      "source": "Al Jazeera · 21 December 2026",
+      "url": "https://www.aljazeera.com/news/2026/12/21/egypts-iconic-singer-mohamed-mounir-dies-aged-72?traffic_source=rss",
+      "visual": "📰",
+      "featured": true,
+      "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-world-brief.svg",
       "imageAlt": "LocalMedia247 editorial illustration",
       "imageCredit": "LocalMedia247 editorial illustration"
     },
@@ -41,15 +69,15 @@ window.LocalMedia247News = {
       "imageCredit": "LocalMedia247 editorial illustration"
     },
     {
-      "id": "lm247-messi-scores-hat-trick-as-tevez-enjoys-star-studded-farewe-20261221",
+      "id": "lm247-messi-nets-hat-trick-in-tevez-farewell-match-in-argentina-20261221",
       "category": "SPORTS · INTERNATIONAL",
       "location": "International",
-      "headline": "Messi scores hat-trick as Tevez enjoys star-studded farewell in Argentina",
-      "summary": "Lionel Messi stole the spotlight at Carlos Tevez’s farewell match in Buenos Aires, scoring a hat-trick and providing two assists as several football legends gathered to celebrate the former Argentina international.",
-      "source": "Vanguard · 21 December 2026",
-      "url": "https://www.vanguardngr.com/2026/12/messi-scores-hat-trick-as-tevez-enjoys-star-studded-farewell-in-argentina/",
+      "headline": "Messi nets hat-trick in Tevez farewell match in Argentina",
+      "summary": "Lionel Messi scored a hat-trick and Carlos Tevez four goals as the Apache XI beat Boca Juniors Legends 7-5 in Tevez’s farewell match at La Bombonera.",
+      "source": "PUNCH · 21 December 2026",
+      "url": "https://punchng.com/messi-nets-hat-trick-in-tevez-farewell-match-in-argentina/?utm_source=rss.punchng.com&utm_medium=web",
       "visual": "📰",
-      "featured": true,
+      "featured": false,
       "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-daily-briefing.jpg",
       "imageAlt": "LocalMedia247 editorial illustration",
       "imageCredit": "LocalMedia247 editorial illustration"
@@ -63,14 +91,14 @@ window.LocalMedia247News = {
       "source": "Vanguard · 21 December 2026",
       "url": "https://www.vanguardngr.com/2026/12/dss-releases-2-ipob-suspects-awards-n10m-compensation/",
       "visual": "📰",
-      "featured": true,
+      "featured": false,
       "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-daily-briefing.jpg",
       "imageAlt": "LocalMedia247 editorial illustration",
       "imageCredit": "LocalMedia247 editorial illustration"
     },
     {
       "id": "lm247-beyond-training-naseni-equips-250-beneficiaries-in-bauchi--20261221",
-      "category": "NIGERIA · GENERAL NEWS",
+      "category": "NIGERIA · EDUCATION & SKILLS",
       "location": "Bauchi State, Nigeria",
       "headline": "Beyond Training: NASENI Equips 250 Beneficiaries In Bauchi, Gombe To Build Sustainable Livelihoods",
       "summary": "NASENI’s Sustainable Empowerment Programme trained 250 beneficiaries in Bauchi and Gombe and gave 125 Gombe households solar pumps, sprayers and grinders.",
@@ -92,7 +120,7 @@ window.LocalMedia247News = {
       "url": "https://punchng.com/go-tell-police-bobrisky-tackles-obinna-over-allegations-against-bolaji-idowu/?utm_source=rss.punchng.com&utm_medium=web",
       "visual": "📰",
       "featured": false,
-      "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-national-security.svg",
+      "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-daily-briefing.jpg",
       "imageAlt": "LocalMedia247 editorial illustration",
       "imageCredit": "LocalMedia247 editorial illustration"
     },
@@ -123,34 +151,6 @@ window.LocalMedia247News = {
       "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-economy-illustration.svg",
       "imageAlt": "LocalMedia247 editorial illustration",
       "imageCredit": "LocalMedia247 editorial illustration"
-    },
-    {
-      "id": "lm247-wnba-mvp-wilson-miami-heat-star-adebayo-announce-pregnancy-20261221",
-      "category": "SPORTS · INTERNATIONAL",
-      "location": "International",
-      "headline": "WNBA MVP Wilson, Miami Heat star Adebayo announce pregnancy",
-      "summary": "American basketball stars A’ja Wilson and Bam Adebayo are expecting their first child, with the baby due early next year.",
-      "source": "PUNCH · 21 December 2026",
-      "url": "https://punchng.com/wnba-mvp-wilson-miami-heat-star-adebayo-announce-pregnancy/?utm_source=rss.punchng.com&utm_medium=web",
-      "visual": "📰",
-      "featured": false,
-      "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-daily-briefing.jpg",
-      "imageAlt": "LocalMedia247 editorial illustration",
-      "imageCredit": "LocalMedia247 editorial illustration"
-    },
-    {
-      "id": "lm247-avengers-doomsday-scores-a-365m-record-opening-weekend-at--20261221",
-      "category": "NIGERIA · CULTURE & ENTERTAINMENT",
-      "location": "Nigeria",
-      "headline": "‘Avengers: Doomsday’ Scores A $365m Record Opening Weekend At North American Box Office",
-      "summary": "The blockbuster, a crossover film in the Marvel Cinematic Universe, brings together the Avengers, the Fantastic Four, the X-Men and the warriors of Wakanda in an epic battle against Dr Doom.",
-      "source": "Channels Television · 21 December 2026",
-      "url": "https://www.channelstv.com/2026/12/21/avengers-doomsday-scores-a-record-opening-weekend-at-north-american-box-office/",
-      "visual": "📰",
-      "featured": false,
-      "imageUrl": "https://www.channelstv.com/wp-content/uploads/2024/02/Robert-Downey-150x150.jpg",
-      "imageAlt": "Image supplied by Channels Television",
-      "imageCredit": "Channels Television RSS image; publisher terms should be checked before reuse"
     }
   ]
 };
