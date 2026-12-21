@@ -99,7 +99,7 @@
         }
 
         function formatEditionDate(value){
-            if(/^\\d{4}-\\d{2}-\\d{2}$/.test(value || "")){
+            if(/^\d{4}-\d{2}-\d{2}$/.test(value || "")){
                 const dateValue = new Date(value + "T12:00:00");
                 return new Intl.DateTimeFormat("en-GB", {
                     timeZone:"Africa/Lagos", weekday:"short", day:"2-digit",
