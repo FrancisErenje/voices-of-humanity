@@ -146,9 +146,9 @@
   {
     "number": "173",
     "date": "TUESDAY, JANUARY 19, 2027",
-    "heading": "THE VALUE OF LOCAL EXPERTISE",
-    "quote": "People closest to a challenge often understand details that a distant plan may overlook.",
-    "note": "Local knowledge develops through daily contact with a landscape, service, livelihood or community. It may reveal seasonal changes, practical obstacles and informal arrangements that are absent from official reports. This knowledge should not be romanticised or accepted without examination, but neither should it be dismissed because it is not written in technical language. Effective decisions combine professional evidence with the experience of people who will live with the consequences. Participation improves plans when it is genuine and influential.",
+    "heading": "THE VALUE OF REPRODUCIBLE RESEARCH",
+    "quote": "A finding becomes more dependable when others can examine the method and test the result.",
+    "note": "Research gains strength when its methods are described clearly enough for other people to examine and, where possible, repeat. Reproducibility helps reveal whether a result depends on a particular sample, instrument or set of assumptions. Not every study can be repeated in exactly the same conditions, and a failed replication does not by itself settle every question. Still, openness about methods allows knowledge to be tested rather than accepted solely on authority.",
     "format": "text"
   },
   {
@@ -170,9 +170,9 @@
   {
     "number": "176",
     "date": "FRIDAY, JANUARY 22, 2027",
-    "heading": "THE STORIES THAT OBJECTS CANNOT TELL",
-    "quote": "An artefact can provide evidence of the past, but its meaning often depends on the people and knowledge connected to it.",
-    "note": "An object may reveal materials, techniques, trade or patterns of use. Yet without reliable context, its purpose and significance can be misunderstood. Museum labels, oral accounts, provenance records and community knowledge help explain how an object entered a collection and what it means to those connected to it. Preservation should therefore protect more than physical materials. It should also safeguard the evidence and relationships that make interpretation responsible.",
+    "heading": "THE LIMITS OF HISTORICAL RECONSTRUCTION",
+    "quote": "A responsible account of the past must distinguish what evidence shows from what imagination supplies.",
+    "note": "Historical inquiry often works with incomplete records. Researchers may compare documents, material remains, oral accounts and later testimony to build the most credible explanation available. Yet gaps cannot always be filled with certainty. A careful reconstruction makes its evidence visible, identifies disputed interpretations and leaves room for revision. Imagination can help us ask questions, but it should never be presented as proof of events that the surviving evidence cannot establish.",
     "format": "text"
   },
   {
@@ -186,9 +186,9 @@
   {
     "number": "178",
     "date": "SUNDAY, JANUARY 24, 2027",
-    "heading": "THE VALUE OF FOOD KNOWLEDGE",
-    "quote": "Food carries practical knowledge about land, seasons, health, trade and the relationships that sustain a community.",
-    "note": "What people grow, gather, prepare and share reflects both environmental conditions and cultural experience. Traditional food knowledge may include methods for preserving harvests, recognising plants and adapting meals to local seasons. Such knowledge can complement scientific research while remaining open to testing and change. Protecting food heritage does not mean freezing diets in the past. It means recognising the knowledge within food systems and making room for safe, sustainable choices.",
+    "heading": "THE MEANING OF FOOD SECURITY",
+    "quote": "A food supply is secure only when people can reliably obtain enough safe and nourishing food.",
+    "note": "Food security involves more than the amount of food produced. People need physical and economic access to food that is safe, nutritious and available over time. Conflict, price changes, damaged transport, climate pressures and loss of income can interrupt that access even when food exists elsewhere. Understanding food security therefore requires attention to livelihoods, distribution, affordability and resilience. A society is better prepared when it strengthens the whole system that connects food to people.",
     "format": "text"
   },
   {
