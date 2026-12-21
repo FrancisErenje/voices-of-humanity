@@ -47,7 +47,7 @@ function categoryFor(title, description, region) {
   const s = (title + " " + description).toLowerCase();
   // The international RSS feed must never be labelled as Nigerian news
   // merely because its headline contains a topic such as football or politics.
-  if (region === "World") return "WORLD · INTERNATIONAL NEWS";
+  if (region === "World" || /\\b(uk|united kingdom|britain|british|london)\\b/i.test(t)) return "WORLD · INTERNATIONAL NEWS";
   if (/avengers|marvel|hollywood|north american box office|box office record|disney|warner bros/i.test(t) && !/nigeria|nigerian|nollywood/i.test(t)) return "CULTURE & ENTERTAINMENT · INTERNATIONAL";
   const internationalSports = /manchester united|man utd|arsenal|chelsea|liverpool|manchester city|real madrid|barcelona|premier league|la liga|serie a|bundesliga|champions league|nba|wnba|miami heat|messi|tevez|argentina|nfl|formula one|formula 1/i;
   const nigeriaSports = /super eagles|nigeria|nigerian|npfl|nff|d'tigress|d'tigers|flying eagles|falconets/i;
