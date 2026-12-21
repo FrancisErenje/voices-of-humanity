@@ -15,7 +15,7 @@ window.LocalMedia247News = {
     {
       "id": "lm247-2027-opposition-coalition-postpones-kano-unity-rally-over--20261221",
       "category": "NIGERIA · SECURITY",
-      "location": "Nigeria",
+      "location": "Kano State, Nigeria",
       "headline": "2027: Opposition coalition postpones Kano unity rally over security concerns",
       "summary": "Nigeria's opposition alliance, under the aegis of Coalition for Democracy, has postponed the Kano Unity Rally, which it earlier scheduled for Tuesday, citing security concerns.",
       "source": "Vanguard · 21 December 2026",
@@ -29,7 +29,7 @@ window.LocalMedia247News = {
     {
       "id": "lm247-makinde-urges-oyo-residents-to-support-adekanmbi-says-he-w-20261221",
       "category": "NIGERIA · POLITICS & GOVERNANCE",
-      "location": "Nigeria",
+      "location": "Oyo State, Nigeria",
       "headline": "Makinde urges Oyo residents to support Adekanmbi, says he will perform better",
       "summary": "Governor Seyi Makinde presents APM governorship candidate Bimbo Adekanmbi as his successor, urging Oyo residents to back him ahead of the 2027 election.",
       "source": "PUNCH · 21 December 2026",
@@ -71,7 +71,7 @@ window.LocalMedia247News = {
     {
       "id": "lm247-beyond-training-naseni-equips-250-beneficiaries-in-bauchi--20261221",
       "category": "NIGERIA · GENERAL NEWS",
-      "location": "Nigeria",
+      "location": "Bauchi State, Nigeria",
       "headline": "Beyond Training: NASENI Equips 250 Beneficiaries In Bauchi, Gombe To Build Sustainable Livelihoods",
       "summary": "NASENI’s Sustainable Empowerment Programme trained 250 beneficiaries in Bauchi and Gombe and gave 125 Gombe households solar pumps, sprayers and grinders.",
       "source": "PUNCH · 21 December 2026",
