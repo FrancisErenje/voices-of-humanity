@@ -470,5 +470,253 @@
     "quote": "A library gives a community room to explore ideas without requiring everyone to own the same resources.",
     "note": "Public libraries make books, information, study space and often digital tools available to people who might otherwise have limited access to them. Their value reaches beyond borrowing: libraries can support literacy, independent research, community programmes and quiet opportunities to learn. A strong library respects different interests while helping visitors evaluate information and discover new questions. Investment in libraries is investment in shared intellectual opportunity.",
     "format": "text"
+  },
+  {
+    "number": "214",
+    "date": "MONDAY, MARCH 1, 2027",
+    "heading": "THE MEMORY HELD IN BUILDINGS",
+    "quote": "A building can preserve the choices, skills and priorities of people who lived long before us.",
+    "note": "Buildings reveal how people worked, gathered, traded and responded to their surroundings. Their materials and layout can hold evidence that written records never captured. Preservation need not freeze every structure in time, but important features should be documented before they disappear. Listening to people connected to a place helps turn its built environment into a source of shared historical knowledge.",
+    "format": "text"
+  },
+  {
+    "number": "215",
+    "date": "TUESDAY, MARCH 2, 2027",
+    "heading": "WHEN A ROAD CHANGES A COMMUNITY",
+    "quote": "A road connects places, but it also changes the lives between them.",
+    "note": "Transport projects affect access to markets, schools and services, but can also reshape land use and livelihoods. Good planning considers those who gain access as well as people who may lose homes, safety or familiar routes. Infrastructure should be assessed not only by distance saved, but by its wider social consequences. Community voices and transparent decisions help balance public benefit with local costs.",
+    "format": "text"
+  },
+  {
+    "number": "216",
+    "date": "WEDNESDAY, MARCH 3, 2027",
+    "heading": "THE WORK OF MEDIATION",
+    "quote": "A fair mediator makes room for each side to be heard without promising that every demand will be met.",
+    "note": "Mediation gives people a structured opportunity to explain concerns, identify misunderstandings and consider workable agreements. A mediator should not impose a personal preference or pretend unequal power does not exist. The process is strongest when participants can speak safely, understand the issues and decide freely whether a resolution is possible. Durable agreements require clarity and follow-through.",
+    "format": "text"
+  },
+  {
+    "number": "217",
+    "date": "THURSDAY, MARCH 4, 2027",
+    "heading": "WHAT MIGRATION CARRIES",
+    "quote": "People who move carry more than belongings; they carry memories, skills and relationships.",
+    "note": "Migration is described through numbers, borders and destinations, yet each movement also involves personal histories and connections. People bring knowledge, languages, skills and hopes to new places while maintaining ties across distance. Communities benefit when newcomers can participate without being required to abandon their identities. Understanding migration means considering both the pressures that prompt movement and the contributions people make after arriving.",
+    "format": "text"
+  },
+  {
+    "number": "218",
+    "date": "FRIDAY, MARCH 5, 2027",
+    "heading": "THE EVIDENCE BENEATH OUR FEET",
+    "quote": "The ground beneath a place can hold evidence that written records never captured.",
+    "note": "Archaeology uses material traces to investigate human lives across time. A tool, pottery fragment or buried structure can illuminate technology, exchange and daily activity, but objects must be interpreted in context. Scientific methods and local knowledge should work together. Ethical stewardship protects sites from looting and careless excavation, which can destroy the very evidence researchers hope to understand.",
+    "format": "text"
+  },
+  {
+    "number": "219",
+    "date": "SATURDAY, MARCH 6, 2027",
+    "heading": "THE HIDDEN LIFE OF WETLANDS",
+    "quote": "Wetlands do quiet work whose importance becomes clear when it is lost.",
+    "note": "Marshes, floodplains and mangroves support wildlife, store carbon, filter water and can reduce flood impacts. They also sustain livelihoods and hold cultural meaning. Draining or polluting wetlands may create short-term gains while transferring costs to communities and ecosystems. Protection requires reliable information, careful land-use decisions and recognition that ecological health is part of human security.",
+    "format": "text"
+  },
+  {
+    "number": "220",
+    "date": "SUNDAY, MARCH 7, 2027",
+    "heading": "ENERGY AND THE COMMON GOOD",
+    "quote": "An energy system should be judged not only by what it produces, but by who can depend on it.",
+    "note": "Energy supports homes, businesses, education and public institutions, yet access, affordability and reliability are uneven. Planning a transition involves more than choosing technologies: it requires transparent decisions about cost, infrastructure, skills and environmental effects. A fair system expands dependable access while reducing harm and explaining the reasons behind major choices.",
+    "format": "text"
+  },
+  {
+    "number": "221",
+    "date": "MONDAY, MARCH 8, 2027",
+    "heading": "PREPARATION BEFORE THE EMERGENCY",
+    "quote": "Preparedness is the careful work of making good decisions easier before pressure arrives.",
+    "note": "Emergencies expose weaknesses such as unclear responsibilities, missing information and fragile infrastructure. Preparation includes tested communication plans, accessible warnings, trained responders and practical arrangements for people needing additional support. No plan predicts every event, but regular review and community participation make responses more coherent. Preparedness is responsible attention to foreseeable risks.",
+    "format": "text"
+  },
+  {
+    "number": "222",
+    "date": "TUESDAY, MARCH 9, 2027",
+    "heading": "THE VALUE OF A PUBLIC QUESTION",
+    "quote": "A well-asked public question can reveal what an institution has not explained.",
+    "note": "Participation includes asking how decisions were made, which evidence was considered, who may be affected and how results will be measured. Questions can expose gaps without assuming bad faith. Institutions strengthen confidence when they answer clearly and keep records accessible. A culture of inquiry makes public decisions more understandable and accountable.",
+    "format": "text"
+  },
+  {
+    "number": "223",
+    "date": "WEDNESDAY, MARCH 10, 2027",
+    "heading": "CRAFT AND THE KNOWLEDGE OF HANDS",
+    "quote": "Some forms of knowledge are learned through careful practice before they can be fully explained in words.",
+    "note": "Craft traditions preserve techniques developed through observation, repetition and adaptation. Practitioners understand materials through subtle cues that short descriptions may not capture. Documentation should involve makers and respect their ownership of knowledge. When apprentices practise alongside experienced craftspeople, expertise can continue to evolve rather than survive only as an image in an archive.",
+    "format": "text"
+  },
+  {
+    "number": "224",
+    "date": "THURSDAY, MARCH 11, 2027",
+    "heading": "THE COST OF LOST TIME",
+    "quote": "Time lost through poor systems is a burden often carried by people with the least room to spare.",
+    "note": "Queues, repeated paperwork, unreliable transport and unclear procedures consume hours people could use for work, care or learning. Delays may appear small to an institution but accumulate across a person's life. Improving a service means examining the journey people actually experience, not merely the rules written in an office. Respect for time is practical respect for the public.",
+    "format": "text"
+  },
+  {
+    "number": "225",
+    "date": "FRIDAY, MARCH 12, 2027",
+    "heading": "WHY DATA NEEDS STEWARDS",
+    "quote": "Information collected about people creates responsibilities that continue long after collection ends.",
+    "note": "Data can improve research and services, but can also expose people to misuse or unwanted disclosure. Responsible stewardship asks why information is needed, who may access it, how long it should be kept and how errors can be corrected. Consent and safeguards matter throughout the process. The value of data must never make the dignity of the people represented seem secondary.",
+    "format": "text"
+  },
+  {
+    "number": "226",
+    "date": "SATURDAY, MARCH 13, 2027",
+    "heading": "THE IMPORTANCE OF FIELD NOTES",
+    "quote": "A careful field note preserves not only what was observed, but how the observation was made.",
+    "note": "Research outside an office depends on disciplined records. Dates, locations, methods, uncertainties and circumstances help readers assess what was encountered. Notes should distinguish direct observation from interpretation and identify gaps rather than quietly filling them. In language and cultural documentation, this care helps ensure recordings and descriptions remain useful to people who were not present during the work.",
+    "format": "text"
+  },
+  {
+    "number": "227",
+    "date": "SUNDAY, MARCH 14, 2027",
+    "heading": "WHEN A LANGUAGE MEETS A NEW TOOL",
+    "quote": "A language remains capable of growth when its speakers can use it to discuss changing realities.",
+    "note": "New technologies introduce concepts that communities may express in different ways. Speakers can borrow terms, adapt existing words or create new expressions through use. There is rarely one instant solution for every context. Language development is strongest when speakers decide how their language serves education, work, science and digital life.",
+    "format": "text"
+  },
+  {
+    "number": "228",
+    "date": "MONDAY, MARCH 15, 2027",
+    "heading": "THE RESPONSIBILITY OF A WITNESS",
+    "quote": "To witness an event is to accept a duty to describe it carefully.",
+    "note": "Witness accounts can preserve experiences that might otherwise be ignored, but memory is not a recording device. People notice different details and may remember some parts more clearly than others. Responsible reporting respects testimony while checking what can be verified. It distinguishes what someone saw from what they later heard and avoids turning uncertainty into certainty.",
+    "format": "text"
+  },
+  {
+    "number": "229",
+    "date": "TUESDAY, MARCH 16, 2027",
+    "heading": "DESIGNING FOR DIFFERENT BODIES",
+    "quote": "A space is more welcoming when people do not have to explain why they cannot use it.",
+    "note": "Inclusive design considers the ways people move, see, hear, communicate and process information. Ramps, captions, readable signs and clear routes make participation possible; they are not special favours. People who encounter barriers should help identify them, because a design that looks accessible on paper may fail in practice. Access works best when considered from the beginning.",
+    "format": "text"
+  },
+  {
+    "number": "230",
+    "date": "WEDNESDAY, MARCH 17, 2027",
+    "heading": "THE VALUE OF A SECOND RECORD",
+    "quote": "A record becomes more trustworthy when another reliable source can confirm its important details.",
+    "note": "Archives and research projects should not depend on a single fragile copy of important information. Duplicate records, secure backups and clear cataloguing protect materials from loss. Copies must be managed so outdated versions are not mistaken for current ones. Preservation means maintaining dependable access to the right record and understanding its history.",
+    "format": "text"
+  },
+  {
+    "number": "231",
+    "date": "THURSDAY, MARCH 18, 2027",
+    "heading": "THE PLACE OF SMALL MARKETS",
+    "quote": "A local market is an economic network as well as a place of exchange.",
+    "note": "Markets connect producers, transporters, traders, craftspeople and customers through relationships that cross communities. Their activity supports livelihoods and moves knowledge about prices, seasons and demand. Improvements should consider sanitation, storage, safety and transport. Treating small markets as serious economic institutions helps planners recognise the people and systems sustaining everyday commerce.",
+    "format": "text"
+  },
+  {
+    "number": "232",
+    "date": "FRIDAY, MARCH 19, 2027",
+    "heading": "THE VALUE OF PUBLIC ART",
+    "quote": "Public art can invite a community to see familiar surroundings with fresh attention.",
+    "note": "Murals, sculpture and performance can make shared spaces expressive and invite discussion about memory and identity. Their meaning is not fixed, and residents may question whose history is represented. Good projects make room for local participation, thoughtful placement and ongoing care. Art in common spaces is most meaningful when it opens conversation rather than claiming to speak for everyone.",
+    "format": "text"
+  },
+  {
+    "number": "233",
+    "date": "SATURDAY, MARCH 20, 2027",
+    "heading": "THE SCIENCE OF CLEAN AIR",
+    "quote": "Air quality is a public concern because everyone depends on the atmosphere around them.",
+    "note": "Smoke, dust and harmful emissions affect health, ecosystems and daily life. Understanding pollution requires measurement over time, attention to local sources and honest communication about uncertainty. Responses may involve cleaner transport, safer cooking, industrial controls and better monitoring. Reliable information helps communities identify where action is needed instead of relying on assumptions.",
+    "format": "text"
+  },
+  {
+    "number": "234",
+    "date": "SUNDAY, MARCH 21, 2027",
+    "heading": "WHEN A SERVICE CLOSES",
+    "quote": "The closure of a public service can reveal how much a community depended on it.",
+    "note": "A clinic, school, transport route or information centre may appear to serve a narrow purpose until it disappears. Its absence can increase travel costs and deepen isolation. Closure decisions should consider wider social roles, not only direct operating expenses. Where closure is unavoidable, transparent explanations and realistic alternatives are part of responsible administration.",
+    "format": "text"
+  },
+  {
+    "number": "235",
+    "date": "MONDAY, MARCH 22, 2027",
+    "heading": "THE VALUE OF CULTURAL EXCHANGE",
+    "quote": "Cultural exchange is most meaningful when curiosity is matched by respect.",
+    "note": "Meeting another culture can widen understanding, but exchange should not turn people into exhibits or reduce traditions to symbols. Respectful engagement involves listening, asking permission, acknowledging differences within communities and giving credit. It recognises exchange as reciprocal: every participant can contribute, learn and reconsider an earlier view.",
+    "format": "text"
+  },
+  {
+    "number": "236",
+    "date": "TUESDAY, MARCH 23, 2027",
+    "heading": "THE IMPORTANCE OF SAFE STORAGE",
+    "quote": "What a community chooses to store safely reveals what it believes future generations may need.",
+    "note": "Seeds, records, tools and cultural objects require conditions that protect them and keep them usable. Storage systems must match the material: temperature, moisture, security, labelling and access rules all matter. Preservation also requires clear responsibility for checking supplies and updating records. Safekeeping is active work, not simply placing an item out of sight.",
+    "format": "text"
+  },
+  {
+    "number": "237",
+    "date": "WEDNESDAY, MARCH 24, 2027",
+    "heading": "THE VALUE OF PUBLIC FINANCE EXPLANATIONS",
+    "quote": "A public budget becomes more meaningful when people can understand the choices behind its numbers.",
+    "note": "Budgets express priorities through decisions about revenue, spending and trade-offs. Publishing figures is important, but figures alone may not explain why one need was funded before another. Plain explanations and accessible documents help residents follow public money from allocation to delivery. Clear communication gives public disagreement a shared factual foundation.",
+    "format": "text"
+  },
+  {
+    "number": "238",
+    "date": "THURSDAY, MARCH 25, 2027",
+    "heading": "THE IMPORTANCE OF OCEAN KNOWLEDGE",
+    "quote": "The ocean influences lives far beyond the people who live beside its shores.",
+    "note": "Oceans regulate climate, support biodiversity, connect trade routes and provide food and livelihoods. Their condition is shaped by activities on land as well as at sea. Understanding ocean systems requires long-term observation and cooperation across borders. Marine health can affect food security, weather patterns and economic stability far inland.",
+    "format": "text"
+  },
+  {
+    "number": "239",
+    "date": "FRIDAY, MARCH 26, 2027",
+    "heading": "THE ROLE OF COMMUNITY MAPS",
+    "quote": "A map made with residents can show details that official boundaries leave out.",
+    "note": "Community mapping can record footpaths, water points, gathering places, hazards and seasonal routes. The process may reveal differences in how groups experience the same area. Maps should identify their sources, dates and limitations, and sensitive information should be protected. When residents help shape a map, it becomes a practical planning tool.",
+    "format": "text"
+  },
+  {
+    "number": "240",
+    "date": "SATURDAY, MARCH 27, 2027",
+    "heading": "THE VALUE OF INTELLECTUAL HUMILITY",
+    "quote": "Changing your mind in response to sound evidence is a sign of learning, not defeat.",
+    "note": "Intellectual humility recognises the limits of one's understanding and revises conclusions when stronger evidence appears. It does not mean treating every claim as equally reliable. It combines openness with standards: ask what supports an argument, identify uncertainty and explain why a conclusion changed. Knowledge advances when correction is part of responsible inquiry.",
+    "format": "text"
+  },
+  {
+    "number": "241",
+    "date": "SUNDAY, MARCH 28, 2027",
+    "heading": "THE IMPORTANCE OF INSTITUTIONAL MEMORY",
+    "quote": "An institution becomes fragile when its knowledge exists only in the minds of a few people.",
+    "note": "Staff turnover and leadership changes can erase practical knowledge about decisions, relationships and unfinished work. Clear records and handover processes support continuity without preventing reform. Institutional memory should include reasons behind important choices, not just final instructions. This allows new teams to learn from experience while improving what no longer works.",
+    "format": "text"
+  },
+  {
+    "number": "242",
+    "date": "MONDAY, MARCH 29, 2027",
+    "heading": "THE VALUE OF REUSABLE MATERIALS",
+    "quote": "The most sustainable material is often the one we can use well for longer.",
+    "note": "Products carry environmental costs through extraction, manufacture, transport and disposal. Extending useful life through maintenance, repair and reuse can reduce waste and demand for new resources. Reuse still requires attention to safety and suitability. Better material choices begin by asking what is needed, how long it must last and what happens after its first use.",
+    "format": "text"
+  },
+  {
+    "number": "243",
+    "date": "TUESDAY, MARCH 30, 2027",
+    "heading": "THE IMPORTANCE OF SHARED SCIENTIFIC SPACES",
+    "quote": "Scientific progress grows when knowledge, facilities and methods can be examined by others.",
+    "note": "Laboratories, field stations and research collections make investigation possible, but their value depends on careful management and responsible access. Shared facilities can broaden participation and reduce duplication when users understand standards and rules. Transparent methods help researchers assess results and build on them. Scientific spaces serve discovery best when reliable infrastructure is joined with openness and accountability.",
+    "format": "text"
+  },
+  {
+    "number": "244",
+    "date": "WEDNESDAY, MARCH 31, 2027",
+    "heading": "THE VALUE OF A PUBLIC INVENTORY",
+    "quote": "A clear inventory helps a community know what it has before deciding what it needs.",
+    "note": "Public assets can include buildings, equipment, land, collections and infrastructure. Without accurate records, useful resources may be neglected, duplicated or quietly lost. An inventory should identify condition, location, responsibility and the date information was checked. When maintained openly and carefully, it supports better planning and makes stewardship more accountable.",
+    "format": "text"
   }
 ]
