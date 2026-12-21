@@ -14,8 +14,8 @@ window.LocalMedia247News = {
   "stories": [
     {
       "id": "lm247-homeless-people-support-uk-confident-on-christmas-target-20261221",
-      "category": "NIGERIA · POLITICS & GOVERNANCE",
-      "location": "Nigeria",
+      "category": "WORLD · INTERNATIONAL NEWS",
+      "location": "United Kingdom",
       "headline": "Homeless people support: UK confident on Christmas target",
       "summary": "The UK government says it is confident of meeting its Christmas pledge on rough sleepers after 5,800 people received offers of support in November.",
       "source": "PUNCH · 21 December 2026",
@@ -37,20 +37,6 @@ window.LocalMedia247News = {
       "visual": "📰",
       "featured": true,
       "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-national-security.svg",
-      "imageAlt": "LocalMedia247 editorial illustration",
-      "imageCredit": "LocalMedia247 editorial illustration"
-    },
-    {
-      "id": "lm247-egypt-s-iconic-singer-mohamed-mounir-dies-aged-72-20261221",
-      "category": "WORLD · INTERNATIONAL NEWS",
-      "location": "International",
-      "headline": "Egypt’s iconic singer Mohamed Mounir dies aged 72",
-      "summary": "Egypt’s iconic singer Mohamed Mounir dies aged 72. Read the original report for details.",
-      "source": "Al Jazeera · 21 December 2026",
-      "url": "https://www.aljazeera.com/news/2026/12/21/egypts-iconic-singer-mohamed-mounir-dies-aged-72?traffic_source=rss",
-      "visual": "📰",
-      "featured": true,
-      "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-world-brief.svg",
       "imageAlt": "LocalMedia247 editorial illustration",
       "imageCredit": "LocalMedia247 editorial illustration"
     },
@@ -77,7 +63,7 @@ window.LocalMedia247News = {
       "source": "PUNCH · 21 December 2026",
       "url": "https://punchng.com/messi-nets-hat-trick-in-tevez-farewell-match-in-argentina/?utm_source=rss.punchng.com&utm_medium=web",
       "visual": "📰",
-      "featured": false,
+      "featured": true,
       "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-daily-briefing.jpg",
       "imageAlt": "LocalMedia247 editorial illustration",
       "imageCredit": "LocalMedia247 editorial illustration"
@@ -149,6 +135,20 @@ window.LocalMedia247News = {
       "visual": "📰",
       "featured": false,
       "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-economy-illustration.svg",
+      "imageAlt": "LocalMedia247 editorial illustration",
+      "imageCredit": "LocalMedia247 editorial illustration"
+    },
+    {
+      "id": "lm247-wnba-mvp-wilson-miami-heat-star-adebayo-announce-pregnancy-20261221",
+      "category": "SPORTS · INTERNATIONAL",
+      "location": "International",
+      "headline": "WNBA MVP Wilson, Miami Heat star Adebayo announce pregnancy",
+      "summary": "American basketball stars A’ja Wilson and Bam Adebayo are expecting their first child, with the baby due early next year.",
+      "source": "PUNCH · 21 December 2026",
+      "url": "https://punchng.com/wnba-mvp-wilson-miami-heat-star-adebayo-announce-pregnancy/?utm_source=rss.punchng.com&utm_medium=web",
+      "visual": "📰",
+      "featured": false,
+      "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-daily-briefing.jpg",
       "imageAlt": "LocalMedia247 editorial illustration",
       "imageCredit": "LocalMedia247 editorial illustration"
     }
