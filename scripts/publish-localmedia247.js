@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
  * LocalMedia247 RSS publisher.
+ * Stale editions are never retained when fresh feed volume is low.
  * Publisher-supplied headlines/descriptions only; no invented reporting.
  * Only the previous 24 hours qualify. If fewer than eight distinct items are
  * available, the existing edition is preserved and the workflow fails.
