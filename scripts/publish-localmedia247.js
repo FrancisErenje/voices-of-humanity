@@ -107,7 +107,7 @@ function fallbackImage(item) {
   if (/school|university|education|student|teacher|exam|admission|utme|jamb/.test(s)) return base + "lm247-education.svg";
   if (/electricity|power supply|energy|grid|solar/.test(s)) return base + "lm247-energy.svg";
   if (/road|rail|airport|aviation|transport|traffic|crash/.test(s)) return base + "lm247-road-safety.svg";
-  if (/security|attack|police|army|military|kidnap|terror|bandit|troops/.test(s)) return base + "lm247-security-briefing.svg";
+  if (/security|attack|police|army|military|kidnap|terror|bandit|troops/.test(s)) return base + "lm247-national-security.svg";
   if (/water|river|flood|climate|environment|erosion|pollution/.test(s)) return base + "lm247-niger-delta-waterways.svg";
   if (/econom|business|market|naira|bank|tax|trade|budget|investment/.test(s)) return base + "lm247-economy-illustration.svg";
   // Use a neutral briefing image instead of reusing a security graphic for unrelated stories.
