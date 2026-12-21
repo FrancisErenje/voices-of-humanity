@@ -98,17 +98,21 @@
             wallVisual.insertBefore(wallImage, wallFallback || null);
         }
 
+        function formatEditionDate(value){
+            if(/^\\d{4}-\\d{2}-\\d{2}$/.test(value || "")){
+                const dateValue = new Date(value + "T12:00:00");
+                return new Intl.DateTimeFormat("en-GB", {
+                    timeZone:"Africa/Lagos", weekday:"short", day:"2-digit",
+                    month:"short", year:"numeric"
+                }).format(dateValue).toUpperCase();
+            }
+            return value || "TODAY";
+        }
+
         function renderWall(index){
             wallIndex = (index + data.stories.length) % data.stories.length;
             const story = data.stories[wallIndex];
-            if(wallDate){
-                const dateMatch = (data.date || "").match(/^([A-Z]+), ([A-Z]+) (\\d{1,2}), (\\d{4})$/);
-                const days = {MONDAY:"MON", TUESDAY:"TUE", WEDNESDAY:"WED", THURSDAY:"THU", FRIDAY:"FRI", SATURDAY:"SAT", SUNDAY:"SUN"};
-                const months = {JANUARY:"JAN", FEBRUARY:"FEB", MARCH:"MAR", APRIL:"APR", MAY:"MAY", JUNE:"JUN", JULY:"JUL", AUGUST:"AUG", SEPTEMBER:"SEP", OCTOBER:"OCT", NOVEMBER:"NOV", DECEMBER:"DEC"};
-                wallDate.textContent = dateMatch
-                    ? (days[dateMatch[1]] || dateMatch[1]) + " " + dateMatch[3] + " " + (months[dateMatch[2]] || dateMatch[2]) + " " + dateMatch[4]
-                    : (data.date || "TODAY");
-            }
+            if(wallDate) wallDate.textContent = formatEditionDate(data.date);
             if(wallCategory) wallCategory.textContent = story.category || "NEWS";
             if(wallHeadline) wallHeadline.textContent = story.headline || "LocalMedia247 News";
             if(wallSource) wallSource.textContent = story.source ? "SOURCE · " + story.source.toUpperCase() : "LOCALMEDIA247";
@@ -150,7 +154,7 @@
             title.textContent = story.headline || "";
             summary.textContent = story.summary || "";
             source.textContent = story.source ? "SOURCE · " + story.source.toUpperCase() : "LOCALMEDIA247";
-            date.textContent = data.date || "TODAY";
+            date.textContent = formatEditionDate(data.date);
 
             if(story.url){
                 sourceLink.href = story.url;
