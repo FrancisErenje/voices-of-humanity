@@ -246,6 +246,14 @@ window.HallOfHumanityCollection = {
       "kind": "community-perspective",
       "location": "Gabu, Yala Local Government Area, Cross River State, Nigeria",
       "description": "Joseph Okpagwu shares his account concerning kingship in Gabu. This exhibit preserves the speaker’s account as a community perspective; it is not presented as an independent finding or as a substitute for other accounts and verification."
+    },
+    {
+      "id": "sunday-ogbaji-gabu-kingship",
+      "title": "Sunday Ogbaji’s Account on Gabu Kingship",
+      "url": "https://www.youtube.com/watch?v=z-3Fh0z1xd4",
+      "kind": "community-perspective",
+      "location": "Gabu, Yala Local Government Area, Cross River State, Nigeria",
+      "description": "Sunday Ogbaji shares his account concerning kingship in Gabu. This exhibit preserves the speaker’s account as a community perspective; it is not presented as an independent finding or as a substitute for other accounts and verification."
     }
   ],
   "lessons": [
