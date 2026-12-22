@@ -80,6 +80,18 @@ window.MuseumVideoCollection = [
   },
 
   {
+    id: "africa-gabu-kingship-sunday-ogbaji",
+    building: "africaMuseum",
+    africanCentre: "language-culture-memory",
+    region: "Africa",
+    language: "Gabu community",
+    title: "Sunday Ogbaji on Gabu Kingship",
+    description: "Sunday Ogbaji shares his account concerning kingship in Gabu. This exhibit preserves his contribution as a community perspective, to be considered alongside other accounts and independently verified information.",
+    source: "Sunday Ogbaji",
+    videoUrl: "https://www.youtube.com/watch?v=z-3Fh0z1xd4"
+  },
+
+  {
     id: "africa-gabu-kingship-crisis",
     building: "africaMuseum",
     africanCentre: "language-culture-memory",
