@@ -239,6 +239,14 @@ window.HallOfHumanityCollection = {
       "location": "Gabu, Yala Local Government Area, Cross River State, Nigeria",
       "description": "A recorded community perspective presenting Matthew Onah’s position on happenings in Gabu in relation to the kingship crisis. This exhibit preserves the speaker’s account as a perspective; it should not be read as an independent finding or as a substitute for other accounts and verification."
     }
+    ,{
+      "id": "joseph-okpagwu-gabu-kingship",
+      "title": "Joseph Okpagwu’s Account on Gabu Kingship",
+      "url": "https://www.youtube.com/watch?v=kLodN6rQIOw",
+      "kind": "community-perspective",
+      "location": "Gabu, Yala Local Government Area, Cross River State, Nigeria",
+      "description": "Joseph Okpagwu shares his account concerning kingship in Gabu. This exhibit preserves the speaker’s account as a community perspective; it is not presented as an independent finding or as a substitute for other accounts and verification."
+    }
   ],
   "lessons": [
     {
