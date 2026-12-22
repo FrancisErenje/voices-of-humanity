@@ -65,6 +65,20 @@ window.MuseumVideoCollection = [
     videoUrl: "https://www.youtube.com/watch?v=yrGiPsN2gck"
   },
 
+
+
+  {
+    id: "africa-gabu-kingship-joseph-okpagwu",
+    building: "africaMuseum",
+    africanCentre: "language-culture-memory",
+    region: "Africa",
+    language: "Gabu community",
+    title: "Joseph Okpagwu on Gabu Kingship",
+    description: "Joseph Okpagwu shares his account concerning kingship in Gabu. This exhibit preserves his contribution as a community perspective, to be considered alongside other accounts and independently verified information.",
+    source: "Joseph Okpagwu",
+    videoUrl: "https://www.youtube.com/watch?v=kLodN6rQIOw"
+  },
+
   {
     id: "africa-gabu-kingship-crisis",
     building: "africaMuseum",
