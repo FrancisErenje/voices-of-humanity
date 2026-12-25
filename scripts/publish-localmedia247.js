@@ -88,7 +88,7 @@ function locationFor(title, description, region) {
 }
 function slug(s) { return s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 58); }
 async function fetchFeed(feed) {
-  const response = await fetch(feed.url, { headers: { "user-agent": "LocalMedia247-NewsBot/1.0 (+https://voicesofhumanity.world/museum/)", "accept": "application/rss+xml, application/xml, text/xml" }, signal: AbortSignal.timeout(20000) });
+  const response = await fetch(feed.url, { headers: { "user-agent": "LocalMedia247-NewsBot/1.0 (+https://voicesofhumanity.world/museum/)", "accept": "application/rss+xml, application/xml, text/xml", "cache-control": "no-cache", "pragma": "no-cache" }, cache: "no-store", signal: AbortSignal.timeout(20000) });
   if (!response.ok) throw new Error(feed.name + " RSS returned HTTP " + response.status);
   const xml = await response.text();
   let blocks = [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)].map(m => m[1]);
