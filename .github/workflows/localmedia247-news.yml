@@ -7,7 +7,6 @@ on:
     paths:
       - ".github/workflows/localmedia247-news.yml"
       - "scripts/publish-localmedia247.js"
-      - "museum/data/lm247-news.js"
       - "museum/js/lm247-news-reader.js"
       - "museum/js/story-story.js"
       - "museum/css/story-story.css"
