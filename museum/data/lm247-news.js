@@ -27,20 +27,6 @@ window.LocalMedia247News = {
       "imageCredit": "LocalMedia247 editorial illustration"
     },
     {
-      "id": "lm247-russia-launches-blitz-on-ukraine-before-ceasefire-insists--20261225",
-      "category": "WORLD · INTERNATIONAL NEWS",
-      "location": "International",
-      "headline": "Russia launches blitz on Ukraine before ceasefire, insists it is winning",
-      "summary": "Russia launches major air attacks on Ukraine before planned Christmas ceasefire, targeting Kyiv and other cities.",
-      "source": "Al Jazeera · 25 December 2026",
-      "url": "https://www.aljazeera.com/news/2026/12/25/russia-launches-blitz-on-ukraine-before-ceasefire-insists-it-is-winning?traffic_source=rss",
-      "visual": "📰",
-      "featured": true,
-      "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-world-brief.svg",
-      "imageAlt": "LocalMedia247 editorial illustration",
-      "imageCredit": "LocalMedia247 editorial illustration"
-    },
-    {
       "id": "lm247-obi-urges-hope-peaceful-elections-at-christmas-20261225",
       "category": "NIGERIA · POLITICS & GOVERNANCE",
       "location": "Nigeria",
@@ -77,7 +63,7 @@ window.LocalMedia247News = {
       "source": "PUNCH · 25 December 2026",
       "url": "https://punchng.com/amupitan-and-inecs-burden-of-public-distrust/?utm_source=rss.punchng.com&utm_medium=web",
       "visual": "📰",
-      "featured": false,
+      "featured": true,
       "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-daily-briefing.jpg",
       "imageAlt": "LocalMedia247 editorial illustration",
       "imageCredit": "LocalMedia247 editorial illustration"
@@ -149,6 +135,20 @@ window.LocalMedia247News = {
       "visual": "📰",
       "featured": false,
       "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-daily-briefing.jpg",
+      "imageAlt": "LocalMedia247 editorial illustration",
+      "imageCredit": "LocalMedia247 editorial illustration"
+    },
+    {
+      "id": "lm247-we-can-t-buy-sell-anything-inflation-transportation-mar-ch-20261225",
+      "category": "SPORTS · INTERNATIONAL",
+      "location": "International",
+      "headline": "‘We can’t buy, sell anything’ – Inflation, transportation, mar Christmas shopping",
+      "summary": "By Damilola Ogunsakin As Nigerians prepare for Christmas celebrations, the cost of putting food on the table remains a major concern for many households. In this market survey, Vanguard Live visited Ijora Olopa and Mile 12 markets in Lagos to examine the prices of protein, perishable and non-perishable food items. From fish, chicken and turkey…",
+      "source": "Vanguard · 25 December 2026",
+      "url": "https://www.vanguardngr.com/2026/12/we-cant-buy-sell-anything-inflation-transportation-mar-christmas-shopping/",
+      "visual": "📰",
+      "featured": false,
+      "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-education.svg",
       "imageAlt": "LocalMedia247 editorial illustration",
       "imageCredit": "LocalMedia247 editorial illustration"
     }
