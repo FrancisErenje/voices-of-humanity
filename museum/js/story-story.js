@@ -4,6 +4,22 @@
   "use strict";
   const stories = [
     {
+      id:"christmas-new-year-2026",
+      title:"A Christmas and New Year Message from Voices of Humanity",
+      category:"Seasonal Message · Humanity & Hope",
+      tagline:"Together, let’s keep every voice alive—across languages, cultures and generations.",
+      summary:"A warm seasonal greeting from Voices of Humanity, celebrating peace, kindness, hope and a more connected world.",
+      dateLabel:"26 December 2026",
+      paragraphs:[
+        "From all of us at Voices of Humanity, we celebrate this season with you.",
+        "May the peace of Christmas fill your heart, and may the New Year bring greater hope, good health and a more united world.",
+        "As we look towards a new year, we renew our commitment to preserving languages, celebrating cultures and keeping human stories alive.",
+        "Together, let’s keep every voice alive—across languages, cultures and generations.",
+        "Wishing you a very Happy Christmas and a Prosperous New Year!",
+        "Every Voice Matters."
+      ]
+    },
+    {
       id:"last-plate", title:"The Last Plate", category:"Family & Sacrifice",
       tagline:"She always said she had eaten.",
       summary:"A widowed mother gives her son everything she can, quietly hiding her own hardship until he finally understands the cost of her love.",
@@ -292,7 +308,7 @@
     const close=el("button","story-story-close","×");close.type="button";close.setAttribute("aria-label","Close Story Story");head.appendChild(close);
     const body=el("div","story-story-body"),list=el("div","story-story-list"),reading=el("article","story-story-reading"),footer=el("div","story-story-footer","New original stories will be added here regularly. Stories and images are presented within the Voices of Humanity Museum.");
     body.append(list,reading,footer);card.append(head,body);overlay.appendChild(card);document.body.appendChild(overlay);
-    stories.sort((a,b)=>(a.id==="the-air-they-refused-to-give-up-on"?-1:b.id==="the-air-they-refused-to-give-up-on"?1:a.id==="the-second-pair-of-shoes"?-1:b.id==="the-second-pair-of-shoes"?1:0));
+    stories.sort((a,b)=>(a.id==="christmas-new-year-2026"?-1:b.id==="christmas-new-year-2026"?1:a.id==="the-air-they-refused-to-give-up-on"?-1:b.id==="the-air-they-refused-to-give-up-on"?1:a.id==="the-second-pair-of-shoes"?-1:b.id==="the-second-pair-of-shoes"?1:0));
     let selected=0;
     function renderStory(index){
       selected=index;list.replaceChildren();stories.forEach((story,i)=>{const b=el("button","story-story-item");b.type="button";b.setAttribute("aria-pressed",String(i===index));b.append(el("span","",story.category),el("strong","",story.title),el("p","",story.summary));b.addEventListener("click",()=>renderStory(i));list.appendChild(b);});
