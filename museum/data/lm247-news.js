@@ -13,6 +13,20 @@ window.LocalMedia247News = {
   "cadenceLabel": "MORNING · AFTERNOON · EVENING",
   "stories": [
     {
+      "id": "lm247-notorious-prison-escapee-shot-dead-in-france-20261231",
+      "category": "NIGERIA · SECURITY",
+      "location": "Nigeria",
+      "headline": "Notorious prison escapee shot dead in France",
+      "summary": "Corsican crime figure Joseph Menconi, 61, was shot dead in his car in Cannes, France. A suspect was arrested and another man was wounded in the attack.",
+      "source": "PUNCH · 31 December 2026",
+      "url": "https://punchng.com/notorious-prison-escapee-shot-dead-in-france/?utm_source=rss.punchng.com&utm_medium=web",
+      "visual": "📰",
+      "featured": true,
+      "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-national-security.svg",
+      "imageAlt": "LocalMedia247 editorial illustration",
+      "imageCredit": "LocalMedia247 editorial illustration"
+    },
+    {
       "id": "lm247-liverpool-come-back-to-rout-10-man-aston-villa-5-2-in-thri-20261231",
       "category": "WORLD · INTERNATIONAL NEWS",
       "location": "International",
@@ -63,7 +77,7 @@ window.LocalMedia247News = {
       "source": "PUNCH · 30 December 2026",
       "url": "https://punchng.com/2027-ill-be-in-charge-not-my-wife-children-peter-obi/?utm_source=rss.punchng.com&utm_medium=web",
       "visual": "📰",
-      "featured": true,
+      "featured": false,
       "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-daily-briefing.jpg",
       "imageAlt": "LocalMedia247 editorial illustration",
       "imageCredit": "LocalMedia247 editorial illustration"
@@ -132,20 +146,6 @@ window.LocalMedia247News = {
       "summary": "The England international ended a wait of over two years to score a United goal in Sunday's 2-0 win over Nottingham Forest and struck again inside the opening two minutes.",
       "source": "Channels Television · 30 December 2026",
       "url": "https://www.channelstv.com/2026/12/30/rashford-leads-man-utd-charge-clear-of-relegation-trouble/",
-      "visual": "📰",
-      "featured": false,
-      "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-daily-briefing.jpg",
-      "imageAlt": "LocalMedia247 editorial illustration",
-      "imageCredit": "LocalMedia247 editorial illustration"
-    },
-    {
-      "id": "lm247-arsenal-beat-fulham-despited-calvin-bassey-s-early-goal-mo-20261231",
-      "category": "SPORTS · INTERNATIONAL",
-      "location": "International",
-      "headline": "Arsenal Beat Fulham Despited Calvin Bassey’s Early Goal, Move Six Points Clear",
-      "summary": "Arsenal sit six points clear of second-placed Manchester City, who were held to a 0-0 draw at Everton on Tuesday.",
-      "source": "Channels Television · 30 December 2026",
-      "url": "https://www.channelstv.com/2026/12/30/arsenal-beat-fulham-despited-calvin-basseys-early-goal-move-six-points-clear/",
       "visual": "📰",
       "featured": false,
       "imageUrl": "https://voicesofhumanity.world/museum/images/news/lm247-daily-briefing.jpg",
